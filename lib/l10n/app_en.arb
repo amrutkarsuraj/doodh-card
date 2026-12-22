@@ -1,0 +1,500 @@
+{
+  "@@locale": "en",
+  "appTitle": "DudhCard",
+  "today": "Today",
+  "yesterday": "Yesterday",
+  "calendar": "Calendar",
+  "bills": "Bills",
+  "bill": "Bill",
+  "settings": "Settings",
+  "more": "More",
+  "customers": "Customers",
+  "customer": "Customer",
+  "suppliers": "Milkmen",
+  "supplier": "Milkman",
+  "collections": "Collections",
+  "deliveries": "Deliveries",
+  "morning": "Morning",
+  "evening": "Evening",
+  "extra": "Extra",
+  "extraMilk": "Extra milk",
+  "addExtraMilk": "Add extra milk",
+  "delivered": "Delivered",
+  "deliveredAction": "Delivered",
+  "skipped": "Skipped",
+  "pending": "Pending",
+  "partlyRecorded": "Partly done",
+  "upcoming": "Upcoming",
+  "noDelivery": "No delivery",
+  "notTaken": "Not taken",
+  "changed": "Changed",
+  "change": "Change",
+  "milk": "Milk",
+  "litres": "litres",
+  "amount": "Amount",
+  "paid": "Paid",
+  "toPay": "To pay",
+  "toCollect": "To collect",
+  "advance": "Advance",
+  "balance": "Balance",
+  "received": "Received",
+  "statusDue": "Due",
+  "statusSettled": "Settled",
+  "statusCredit": "Advance",
+  "todaysMilk": "Today's milk",
+  "milkOn": "Milk on {date}",
+  "@milkOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "monthBill": "{month} bill",
+  "@monthBill": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "noMilkScheduled": "No milk scheduled for this day.",
+  "gotQuantity": "Got {qty}",
+  "@gotQuantity": {
+    "placeholders": {
+      "qty": {
+        "type": "String"
+      }
+    }
+  },
+  "markNotDelivered": "Not delivered",
+  "earlierPending": "{count, plural, =1{1 earlier delivery is not recorded} other{{count} earlier deliveries are not recorded}}",
+  "@earlierPending": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "review": "Review",
+  "emptyCustomerTitle": "Add your milkman",
+  "emptyCustomerMessage": "Add who brings your milk, how much and the rate. Then record milk with one tap every day.",
+  "emptySupplierTitle": "Add your first customer",
+  "emptySupplierMessage": "Customers don't need the app. Add their name, daily milk and rate.",
+  "addSupplier": "Add milkman",
+  "addCustomer": "Add customer",
+  "howMuchMilk": "How much milk came?",
+  "usualQuantity": "Usual: {qty}",
+  "@usualQuantity": {
+    "placeholders": {
+      "qty": {
+        "type": "String"
+      }
+    }
+  },
+  "ratePerLitre": "Rate per litre",
+  "newRatePerLitre": "New rate per litre",
+  "rateOneOffHelper": "Changes only this entry",
+  "rateLine": "Rate {rate}/L · change",
+  "@rateLine": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "noteOptional": "Note (optional)",
+  "note": "Note",
+  "saveQuantity": "Save {qty}",
+  "@saveQuantity": {
+    "placeholders": {
+      "qty": {
+        "type": "String"
+      }
+    }
+  },
+  "saved": "Saved",
+  "savedSkipped": "Marked as not delivered",
+  "savedDelivered": "{qty} recorded",
+  "@savedDelivered": {
+    "placeholders": {
+      "qty": {
+        "type": "String"
+      }
+    }
+  },
+  "resetToPending": "Clear this entry",
+  "resetTitle": "Clear entry?",
+  "resetMessage": "The slot will show as pending again and totals will update.",
+  "reset": "Clear",
+  "deleteExtraTitle": "Delete extra milk",
+  "deleteExtraMessage": "This extra line will be removed from the bill.",
+  "delete": "Delete",
+  "cancel": "Cancel",
+  "ok": "OK",
+  "save": "Save",
+  "add": "Add",
+  "edit": "Edit",
+  "share": "Share",
+  "decrease": "Less",
+  "increase": "More",
+  "quantityInLitres": "Quantity in litres",
+  "previousDay": "Previous day",
+  "nextDay": "Next day",
+  "previousMonth": "Previous month",
+  "nextMonth": "Next month",
+  "somethingWrong": "Something went wrong",
+  "errFuture": "Future dates can't be recorded yet.",
+  "errQuantity": "Enter a valid quantity (up to 100 L).",
+  "errRate": "Enter a valid rate, e.g. 60 or 62.50.",
+  "errAmount": "Enter a valid amount.",
+  "errName": "Please enter a name.",
+  "errSchedule": "Choose at least one shift quantity and one day.",
+  "errAdjustment": "Enter amount and reason.",
+  "paymentReceivedTitle": "Payment received",
+  "paymentMadeTitle": "Payment made",
+  "fullDue": "Full due {amount}",
+  "@fullDue": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "paymentMode": "Paid by",
+  "modeCash": "Cash",
+  "modeUpi": "UPI",
+  "modeBank": "Bank",
+  "modeOther": "Other",
+  "date": "Date",
+  "savePayment": "Save payment",
+  "paymentSaved": "Payment of {amount} saved",
+  "@paymentSaved": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "paymentDisclaimer": "This is your own record. The app does not move or verify money.",
+  "monthSales": "Month sales",
+  "salesToday": "Sales today",
+  "milkThisShift": "Milk this shift",
+  "stopsDone": "stops done",
+  "allDone": "All done",
+  "allRoutes": "All routes",
+  "unassigned": "No route",
+  "searchCustomer": "Search customer",
+  "searchHint": "Search name, phone, area or #",
+  "hideDone": "Hide done",
+  "noStopsThisShift": "No deliveries planned for this shift.",
+  "noMatches": "No matches",
+  "markRemainingDelivered": "Mark remaining {count} delivered",
+  "@markRemainingDelivered": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bulkConfirmTitle": "Confirm deliveries",
+  "bulkConfirmMessage": "{count} entries · {litres} · {amount}",
+  "@bulkConfirmMessage": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "litres": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bulkConfirmNote": "Only entries not yet recorded will be saved. Skipped or edited entries stay as they are.",
+  "confirmAll": "Yes, confirm",
+  "bulkSaved": "{count} entries saved",
+  "@bulkSaved": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "fillMissingDays": "Fill {count} missing entries",
+  "@fillMissingDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "editName": "Edit {noun}",
+  "@editName": {
+    "placeholders": {
+      "noun": {
+        "type": "String"
+      }
+    }
+  },
+  "customerDetails": "Customer details",
+  "supplierDetails": "Milkman details",
+  "name": "Name",
+  "customerNameHint": "e.g. Ramesh Patil",
+  "supplierNameHint": "e.g. Ganesh Dudhwala",
+  "phoneOptional": "Mobile (optional)",
+  "duplicatePhoneWarning": "Another entry has this number. That's OK if it's a different home.",
+  "addressOptional": "Address / area (optional)",
+  "route": "Route",
+  "milkType": "Milk type",
+  "milkCow": "Cow",
+  "milkBuffalo": "Buffalo",
+  "milkMixed": "Mixed",
+  "milkPacket": "Packet",
+  "milkOther": "Other",
+  "dailyMilk": "Daily milk",
+  "whichDays": "Which days?",
+  "everyDay": "Every day",
+  "days": "Days",
+  "noneShort": "None",
+  "none": "None",
+  "price": "Price",
+  "startDate": "Start date",
+  "oldBalance": "Old balance (optional)",
+  "oldBalanceHelpCustomer": "Money pending from before you started using the app.",
+  "oldBalanceHelpSupplier": "What the customer owed (or paid in advance) before today.",
+  "customerOwes": "Customer owes",
+  "iOwe": "I owe",
+  "addedName": "{name} added",
+  "@addedName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "milkPlan": "Milk plan",
+  "changeRate": "Change rate",
+  "changeQuantity": "Change quantity",
+  "pauseDelivery": "Pause",
+  "pauseHelp": "Pause milk (holiday / away)",
+  "pausedFromTo": "Paused {from} – {to}",
+  "@pausedFromTo": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "removePause": "Remove pause",
+  "rateChangesOn": "Changes to {rate} from {date}",
+  "@rateChangesOn": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "fromDate": "From date",
+  "oldRateIs": "Current rate on that day: {rate}",
+  "@oldRateIs": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "rateChangeNote": "Already recorded entries keep their old rate.",
+  "scheduleChangeNote": "Recorded entries won't change.",
+  "collect": "Collect",
+  "pay": "Pay",
+  "pendingThisMonth": "{count} entries pending this month",
+  "@pendingThisMonth": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "paymentsReceived": "Payments received",
+  "paymentsMade": "Payments made",
+  "noPaymentsYet": "No payments yet",
+  "balanceCorrection": "Balance correction",
+  "increaseDue": "Increase due",
+  "decreaseDue": "Decrease due",
+  "reasonRequired": "Reason *",
+  "archive": "Archive",
+  "reactivate": "Start again",
+  "archived": "Stopped",
+  "archiveTitle": "Stop {name}?",
+  "@archiveTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "archiveMessage": "No new deliveries will be expected. History and balance are kept and payments can still be recorded.",
+  "all": "All",
+  "countActive": "{count} active",
+  "@countActive": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "monthTotal": "This month's milk bill",
+  "advanceWith": "Advance with milkmen: {amount}",
+  "@advanceWith": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "incompleteWarning": "{count, plural, =1{1 delivery is not recorded. This bill may be incomplete.} other{{count} deliveries are not recorded. This bill may be incomplete.}}",
+  "@incompleteWarning": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bySupplier": "By milkman",
+  "noBillsYet": "No bills yet",
+  "pendingEntries": "{count} pending",
+  "@pendingEntries": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "openingBalance": "Opening balance",
+  "fromPreviousMonths": "From earlier months",
+  "milkCharges": "Milk charges",
+  "deliveriesCount": "{count, plural, =1{1 delivery} other{{count} deliveries}}",
+  "@deliveriesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "adjustments": "Adjustment",
+  "recordPaymentReceived": "Record payment received",
+  "recordPaymentMade": "Record payment",
+  "details": "Details",
+  "noEntriesThisMonth": "No entries this month",
+  "statementDisclaimer": "Based on entries recorded on this phone. Not a tax invoice.",
+  "payment": "Payment",
+  "refund": "Refund",
+  "generatedOn": "Generated {time}",
+  "@generatedOn": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "deletePaymentTitle": "Delete payment?",
+  "deleteAdjustmentTitle": "Delete adjustment?",
+  "deleteLedgerMessage": "Balances will be recalculated. A record of this change is kept.",
+  "balances": "Balances",
+  "receivedIn": "Received in {month}",
+  "@receivedIn": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "nothingHere": "Nothing here",
+  "routes": "Routes",
+  "routesHelp": "Group customers and set delivery order",
+  "addRoute": "Add route",
+  "renameRoute": "Rename route",
+  "routeName": "Route name",
+  "routeNameHint": "e.g. Station Road",
+  "noRoutesTitle": "No routes yet",
+  "noRoutesMessage": "Make routes like a village, society or street, then arrange customers in delivery order.",
+  "stopsCount": "{count, plural, =1{1 customer} other{{count} customers}}",
+  "@stopsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "unassignedCount": "{count} customers have no route",
+  "@unassignedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "deleteRouteTitle": "Delete {name}?",
+  "@deleteRouteTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteRouteMessage": "Customers stay; they just won't have a route.",
+  "addCustomersToRoute": "Add customers",
+  "noStopsInRoute": "No customers in this route",
+  "dragToReorder": "Hold and drag to set delivery order",
+  "removeFromRoute": "Remove from route",
+  "reports": "Reports",
+  "milkSold": "Milk sold",
+  "reportNote": "Sales = milk recorded × rate. Received = money actually collected. This is not profit.",
+  "highestDues": "Highest dues",
+  "myBusiness": "My milk business",
+  "myHousehold": "My household",
+  "supplierMode": "Supplier mode",
+  "customerMode": "Household mode",
+  "businessName": "Business name",
+  "businessNameHint": "e.g. Shree Dairy",
+  "business": "Business",
+  "mySuppliers": "My milkmen",
+  "appearance": "Display",
+  "language": "Language",
+  "largeText": "Large text",
+  "largeTextHelp": "Easier to read",
+  "themeAuto": "Auto",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "mode": "Mode",
+  "switchToCustomer": "Switch to household mode",
+  "switchToSupplier": "Switch to supplier mode",
+  "switchHelp": "Each mode keeps its own separate records",
+  "privacyAndData": "Privacy & data",
+  "dataOnPhone": "Your data stays on this phone",
+  "dataOnPhoneHelp": "No login, no internet needed. Nothing is uploaded.",
+  "deleteModeData": "Delete this mode's data",
+  "deleteModeDataHelp": "The other mode is not affected",
+  "deleteModeDataTitle": "Delete all records?",
+  "deleteModeDataMessage": "All entries, payments and contacts in this mode will be removed from this phone.",
+  "areYouSure": "Are you sure?",
+  "cannotUndo": "This cannot be undone.",
+  "deleteForever": "Delete forever",
+  "roleQuestion": "How will you use the app?",
+  "roleHelp": "You can switch or use both later.",
+  "roleCustomerTitle": "I buy milk",
+  "roleCustomerBody": "Daily milk diary for your home — know exactly what you owe.",
+  "roleSupplierTitle": "I sell milk",
+  "roleSupplierBody": "Customers, delivery checklist, collections and bills.",
+  "noLoginNote": "No login or OTP. Works without internet. Your records stay on this phone.",
+  "optional": "Optional",
+  "continueLabel": "Continue"
+}

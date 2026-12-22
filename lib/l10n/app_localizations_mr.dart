@@ -1,0 +1,891 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Marathi (`mr`).
+class AppLocalizationsMr extends AppLocalizations {
+  AppLocalizationsMr([String locale = 'mr']) : super(locale);
+
+  @override
+  String get appTitle => 'दूधकार्ड';
+
+  @override
+  String get today => 'आज';
+
+  @override
+  String get yesterday => 'काल';
+
+  @override
+  String get calendar => 'दिनदर्शिका';
+
+  @override
+  String get bills => 'हिशोब';
+
+  @override
+  String get bill => 'बिल';
+
+  @override
+  String get settings => 'सेटिंग्ज';
+
+  @override
+  String get more => 'अधिक';
+
+  @override
+  String get customers => 'ग्राहक';
+
+  @override
+  String get customer => 'ग्राहक';
+
+  @override
+  String get suppliers => 'दूधवाले';
+
+  @override
+  String get supplier => 'दूधवाला';
+
+  @override
+  String get collections => 'वसुली';
+
+  @override
+  String get deliveries => 'डिलिव्हरी';
+
+  @override
+  String get morning => 'सकाळ';
+
+  @override
+  String get evening => 'संध्याकाळ';
+
+  @override
+  String get extra => 'जास्तीचे';
+
+  @override
+  String get extraMilk => 'जास्तीचे दूध';
+
+  @override
+  String get addExtraMilk => 'जास्तीचे दूध जोडा';
+
+  @override
+  String get delivered => 'दूध मिळाले';
+
+  @override
+  String get deliveredAction => 'दिले';
+
+  @override
+  String get skipped => 'दूध घेतले नाही';
+
+  @override
+  String get pending => 'नोंद बाकी';
+
+  @override
+  String get partlyRecorded => 'अर्धवट नोंद';
+
+  @override
+  String get upcoming => 'पुढे';
+
+  @override
+  String get noDelivery => 'डिलिव्हरी नाही';
+
+  @override
+  String get notTaken => 'घेतले नाही';
+
+  @override
+  String get changed => 'बदलले';
+
+  @override
+  String get change => 'बदला';
+
+  @override
+  String get milk => 'दूध';
+
+  @override
+  String get litres => 'लिटर';
+
+  @override
+  String get amount => 'रक्कम';
+
+  @override
+  String get paid => 'भरले';
+
+  @override
+  String get toPay => 'द्यायचे बाकी';
+
+  @override
+  String get toCollect => 'येणे बाकी';
+
+  @override
+  String get advance => 'आगाऊ';
+
+  @override
+  String get balance => 'बाकी';
+
+  @override
+  String get received => 'मिळाले';
+
+  @override
+  String get statusDue => 'बाकी';
+
+  @override
+  String get statusSettled => 'पूर्ण भरले';
+
+  @override
+  String get statusCredit => 'आगाऊ जमा';
+
+  @override
+  String get todaysMilk => 'आजचे दूध';
+
+  @override
+  String milkOn(String date) {
+    return '$date चे दूध';
+  }
+
+  @override
+  String monthBill(String month) {
+    return '$month चा हिशोब';
+  }
+
+  @override
+  String get noMilkScheduled => 'या दिवशी दूध ठरलेले नाही.';
+
+  @override
+  String gotQuantity(String qty) {
+    return '$qty मिळाले';
+  }
+
+  @override
+  String get markNotDelivered => 'दूध आले नाही';
+
+  @override
+  String earlierPending(int count) {
+    return 'आधीच्या $count नोंदी बाकी आहेत';
+  }
+
+  @override
+  String get review => 'पहा';
+
+  @override
+  String get emptyCustomerTitle => 'आपला दूधवाला जोडा';
+
+  @override
+  String get emptyCustomerMessage =>
+      'कोण दूध आणतो, किती आणि दर काय ते जोडा. मग रोज एका टॅपने नोंद करा.';
+
+  @override
+  String get emptySupplierTitle => 'पहिला ग्राहक जोडा';
+
+  @override
+  String get emptySupplierMessage =>
+      'ग्राहकांना अॅपची गरज नाही. नाव, रोजचे दूध आणि दर जोडा.';
+
+  @override
+  String get addSupplier => 'दूधवाला जोडा';
+
+  @override
+  String get addCustomer => 'ग्राहक जोडा';
+
+  @override
+  String get howMuchMilk => 'किती दूध आले?';
+
+  @override
+  String usualQuantity(String qty) {
+    return 'नेहमी: $qty';
+  }
+
+  @override
+  String get ratePerLitre => 'प्रति लिटर दर';
+
+  @override
+  String get newRatePerLitre => 'नवीन प्रति लिटर दर';
+
+  @override
+  String get rateOneOffHelper => 'फक्त या नोंदीसाठी';
+
+  @override
+  String rateLine(String rate) {
+    return 'दर $rate/L · बदला';
+  }
+
+  @override
+  String get noteOptional => 'टीप (ऐच्छिक)';
+
+  @override
+  String get note => 'टीप';
+
+  @override
+  String saveQuantity(String qty) {
+    return '$qty जतन करा';
+  }
+
+  @override
+  String get saved => 'जतन झाले';
+
+  @override
+  String get savedSkipped => 'दूध आले नाही अशी नोंद झाली';
+
+  @override
+  String savedDelivered(String qty) {
+    return '$qty नोंदवले';
+  }
+
+  @override
+  String get resetToPending => 'ही नोंद काढा';
+
+  @override
+  String get resetTitle => 'नोंद काढायची?';
+
+  @override
+  String get resetMessage => 'ही नोंद पुन्हा \'बाकी\' दिसेल आणि एकूण बदलेल.';
+
+  @override
+  String get reset => 'काढा';
+
+  @override
+  String get deleteExtraTitle => 'जास्तीचे दूध काढा';
+
+  @override
+  String get deleteExtraMessage => 'ही जास्तीची नोंद हिशोबातून काढली जाईल.';
+
+  @override
+  String get delete => 'काढून टाका';
+
+  @override
+  String get cancel => 'रद्द';
+
+  @override
+  String get ok => 'ठीक';
+
+  @override
+  String get save => 'जतन करा';
+
+  @override
+  String get add => 'जोडा';
+
+  @override
+  String get edit => 'बदला';
+
+  @override
+  String get share => 'शेअर करा';
+
+  @override
+  String get decrease => 'कमी';
+
+  @override
+  String get increase => 'जास्त';
+
+  @override
+  String get quantityInLitres => 'लिटरमध्ये प्रमाण';
+
+  @override
+  String get previousDay => 'मागील दिवस';
+
+  @override
+  String get nextDay => 'पुढील दिवस';
+
+  @override
+  String get previousMonth => 'मागील महिना';
+
+  @override
+  String get nextMonth => 'पुढील महिना';
+
+  @override
+  String get somethingWrong => 'काहीतरी चुकले';
+
+  @override
+  String get errFuture => 'पुढच्या तारखेची नोंद करता येत नाही.';
+
+  @override
+  String get errQuantity => 'योग्य प्रमाण टाका (100 L पर्यंत).';
+
+  @override
+  String get errRate => 'योग्य दर टाका, उदा. 60 किंवा 62.50.';
+
+  @override
+  String get errAmount => 'योग्य रक्कम टाका.';
+
+  @override
+  String get errName => 'कृपया नाव टाका.';
+
+  @override
+  String get errSchedule => 'किमान एका वेळेचे दूध आणि एक दिवस निवडा.';
+
+  @override
+  String get errAdjustment => 'रक्कम आणि कारण टाका.';
+
+  @override
+  String get paymentReceivedTitle => 'पैसे मिळाले';
+
+  @override
+  String get paymentMadeTitle => 'पैसे दिले';
+
+  @override
+  String fullDue(String amount) {
+    return 'पूर्ण बाकी $amount';
+  }
+
+  @override
+  String get paymentMode => 'कसे दिले';
+
+  @override
+  String get modeCash => 'रोख';
+
+  @override
+  String get modeUpi => 'UPI';
+
+  @override
+  String get modeBank => 'बँक';
+
+  @override
+  String get modeOther => 'इतर';
+
+  @override
+  String get date => 'तारीख';
+
+  @override
+  String get savePayment => 'पैसे नोंदवा';
+
+  @override
+  String paymentSaved(String amount) {
+    return '$amount ची नोंद झाली';
+  }
+
+  @override
+  String get paymentDisclaimer =>
+      'ही फक्त तुमची नोंद आहे. अॅप पैसे पाठवत किंवा तपासत नाही.';
+
+  @override
+  String get monthSales => 'महिन्याची विक्री';
+
+  @override
+  String get salesToday => 'आजची विक्री';
+
+  @override
+  String get milkThisShift => 'या वेळचे दूध';
+
+  @override
+  String get stopsDone => 'घरे पूर्ण';
+
+  @override
+  String get allDone => 'सर्व पूर्ण';
+
+  @override
+  String get allRoutes => 'सर्व मार्ग';
+
+  @override
+  String get unassigned => 'मार्ग नाही';
+
+  @override
+  String get searchCustomer => 'ग्राहक शोधा';
+
+  @override
+  String get searchHint => 'नाव, फोन, भाग किंवा # शोधा';
+
+  @override
+  String get hideDone => 'पूर्ण लपवा';
+
+  @override
+  String get noStopsThisShift => 'या वेळेस डिलिव्हरी ठरलेली नाही.';
+
+  @override
+  String get noMatches => 'काही सापडले नाही';
+
+  @override
+  String markRemainingDelivered(int count) {
+    return 'उरलेले $count दिले असे नोंदवा';
+  }
+
+  @override
+  String get bulkConfirmTitle => 'डिलिव्हरी खात्री करा';
+
+  @override
+  String bulkConfirmMessage(int count, String litres, String amount) {
+    return '$count नोंदी · $litres · $amount';
+  }
+
+  @override
+  String get bulkConfirmNote =>
+      'फक्त बाकी नोंदी जतन होतील. आधीच्या नोंदी बदलणार नाहीत.';
+
+  @override
+  String get confirmAll => 'होय, नोंदवा';
+
+  @override
+  String bulkSaved(int count) {
+    return '$count नोंदी जतन झाल्या';
+  }
+
+  @override
+  String fillMissingDays(int count) {
+    return 'बाकी $count नोंदी भरा';
+  }
+
+  @override
+  String editName(String noun) {
+    return '$noun बदला';
+  }
+
+  @override
+  String get customerDetails => 'ग्राहक माहिती';
+
+  @override
+  String get supplierDetails => 'दूधवाल्याची माहिती';
+
+  @override
+  String get name => 'नाव';
+
+  @override
+  String get customerNameHint => 'उदा. रमेश पाटील';
+
+  @override
+  String get supplierNameHint => 'उदा. गणेश दूधवाला';
+
+  @override
+  String get phoneOptional => 'मोबाईल (ऐच्छिक)';
+
+  @override
+  String get duplicatePhoneWarning =>
+      'हा नंबर आधीच आहे. वेगळे घर असेल तर ठीक आहे.';
+
+  @override
+  String get addressOptional => 'पत्ता / भाग (ऐच्छिक)';
+
+  @override
+  String get route => 'मार्ग';
+
+  @override
+  String get milkType => 'दुधाचा प्रकार';
+
+  @override
+  String get milkCow => 'गाईचे';
+
+  @override
+  String get milkBuffalo => 'म्हशीचे';
+
+  @override
+  String get milkMixed => 'मिश्र';
+
+  @override
+  String get milkPacket => 'पिशवी';
+
+  @override
+  String get milkOther => 'इतर';
+
+  @override
+  String get dailyMilk => 'रोजचे दूध';
+
+  @override
+  String get whichDays => 'कोणत्या दिवशी?';
+
+  @override
+  String get everyDay => 'रोज';
+
+  @override
+  String get days => 'दिवस';
+
+  @override
+  String get noneShort => 'नाही';
+
+  @override
+  String get none => 'काही नाही';
+
+  @override
+  String get price => 'दर';
+
+  @override
+  String get startDate => 'सुरुवात तारीख';
+
+  @override
+  String get oldBalance => 'जुनी बाकी (ऐच्छिक)';
+
+  @override
+  String get oldBalanceHelpCustomer => 'अॅप वापरण्यापूर्वीची बाकी रक्कम.';
+
+  @override
+  String get oldBalanceHelpSupplier =>
+      'आजपूर्वी ग्राहकाकडे बाकी (किंवा आगाऊ) रक्कम.';
+
+  @override
+  String get customerOwes => 'ग्राहकाकडे बाकी';
+
+  @override
+  String get iOwe => 'मला द्यायचे';
+
+  @override
+  String addedName(String name) {
+    return '$name जोडले';
+  }
+
+  @override
+  String get milkPlan => 'दुधाची योजना';
+
+  @override
+  String get changeRate => 'दर बदला';
+
+  @override
+  String get changeQuantity => 'प्रमाण बदला';
+
+  @override
+  String get pauseDelivery => 'थांबवा';
+
+  @override
+  String get pauseHelp => 'दूध थांबवा (सुट्टी / बाहेरगावी)';
+
+  @override
+  String pausedFromTo(String from, String to) {
+    return '$from – $to थांबवले';
+  }
+
+  @override
+  String get removePause => 'थांबवणे रद्द करा';
+
+  @override
+  String rateChangesOn(String rate, String date) {
+    return '$date पासून $rate';
+  }
+
+  @override
+  String get fromDate => 'या तारखेपासून';
+
+  @override
+  String oldRateIs(String rate) {
+    return 'त्या दिवशीचा दर: $rate';
+  }
+
+  @override
+  String get rateChangeNote => 'आधीच्या नोंदींचा दर बदलणार नाही.';
+
+  @override
+  String get scheduleChangeNote => 'आधीच्या नोंदी बदलणार नाहीत.';
+
+  @override
+  String get collect => 'पैसे घ्या';
+
+  @override
+  String get pay => 'पैसे द्या';
+
+  @override
+  String pendingThisMonth(int count) {
+    return 'या महिन्यात $count नोंदी बाकी';
+  }
+
+  @override
+  String get paymentsReceived => 'मिळालेले पैसे';
+
+  @override
+  String get paymentsMade => 'दिलेले पैसे';
+
+  @override
+  String get noPaymentsYet => 'अजून पैसे नोंदवले नाहीत';
+
+  @override
+  String get balanceCorrection => 'बाकी दुरुस्ती';
+
+  @override
+  String get increaseDue => 'बाकी वाढवा';
+
+  @override
+  String get decreaseDue => 'बाकी कमी करा';
+
+  @override
+  String get reasonRequired => 'कारण *';
+
+  @override
+  String get archive => 'बंद करा';
+
+  @override
+  String get reactivate => 'पुन्हा सुरू करा';
+
+  @override
+  String get archived => 'बंद';
+
+  @override
+  String archiveTitle(String name) {
+    return '$name बंद करायचे?';
+  }
+
+  @override
+  String get archiveMessage =>
+      'नवीन डिलिव्हरी दिसणार नाहीत. जुना हिशोब आणि बाकी राहील, पैसे नोंदवता येतील.';
+
+  @override
+  String get all => 'सर्व';
+
+  @override
+  String countActive(int count) {
+    return '$count चालू';
+  }
+
+  @override
+  String get monthTotal => 'या महिन्याचा दुधाचा हिशोब';
+
+  @override
+  String advanceWith(String amount) {
+    return 'दूधवाल्यांकडे आगाऊ: $amount';
+  }
+
+  @override
+  String incompleteWarning(int count) {
+    return '$count नोंदी बाकी आहेत. हा हिशोब अपूर्ण असू शकतो.';
+  }
+
+  @override
+  String get bySupplier => 'दूधवाल्यानुसार';
+
+  @override
+  String get noBillsYet => 'अजून हिशोब नाही';
+
+  @override
+  String pendingEntries(int count) {
+    return '$count बाकी';
+  }
+
+  @override
+  String get openingBalance => 'मागील बाकी';
+
+  @override
+  String get fromPreviousMonths => 'आधीच्या महिन्यांचे';
+
+  @override
+  String get milkCharges => 'दुधाचे पैसे';
+
+  @override
+  String deliveriesCount(int count) {
+    return '$count वेळा';
+  }
+
+  @override
+  String get adjustments => 'दुरुस्ती';
+
+  @override
+  String get recordPaymentReceived => 'मिळालेले पैसे नोंदवा';
+
+  @override
+  String get recordPaymentMade => 'दिलेले पैसे नोंदवा';
+
+  @override
+  String get details => 'तपशील';
+
+  @override
+  String get noEntriesThisMonth => 'या महिन्यात नोंदी नाहीत';
+
+  @override
+  String get statementDisclaimer =>
+      'या फोनवरील नोंदींवर आधारित. हे कर बिल नाही.';
+
+  @override
+  String get payment => 'पैसे';
+
+  @override
+  String get refund => 'परत केले';
+
+  @override
+  String generatedOn(String time) {
+    return 'तयार केले $time';
+  }
+
+  @override
+  String get deletePaymentTitle => 'पैशांची नोंद काढायची?';
+
+  @override
+  String get deleteAdjustmentTitle => 'दुरुस्ती काढायची?';
+
+  @override
+  String get deleteLedgerMessage =>
+      'बाकी पुन्हा मोजली जाईल. या बदलाची नोंद राहील.';
+
+  @override
+  String get balances => 'बाकी';
+
+  @override
+  String receivedIn(String month) {
+    return '$month मध्ये मिळाले';
+  }
+
+  @override
+  String get nothingHere => 'काही नाही';
+
+  @override
+  String get routes => 'मार्ग';
+
+  @override
+  String get routesHelp => 'ग्राहकांचे गट आणि क्रम ठरवा';
+
+  @override
+  String get addRoute => 'मार्ग जोडा';
+
+  @override
+  String get renameRoute => 'मार्गाचे नाव बदला';
+
+  @override
+  String get routeName => 'मार्गाचे नाव';
+
+  @override
+  String get routeNameHint => 'उदा. स्टेशन रोड';
+
+  @override
+  String get noRoutesTitle => 'अजून मार्ग नाहीत';
+
+  @override
+  String get noRoutesMessage =>
+      'गाव, सोसायटी किंवा गल्ली असे मार्ग बनवा आणि ग्राहक क्रमाने लावा.';
+
+  @override
+  String stopsCount(int count) {
+    return '$count ग्राहक';
+  }
+
+  @override
+  String unassignedCount(int count) {
+    return '$count ग्राहकांना मार्ग नाही';
+  }
+
+  @override
+  String deleteRouteTitle(String name) {
+    return '$name काढायचा?';
+  }
+
+  @override
+  String get deleteRouteMessage => 'ग्राहक राहतील, फक्त मार्ग नसेल.';
+
+  @override
+  String get addCustomersToRoute => 'ग्राहक जोडा';
+
+  @override
+  String get noStopsInRoute => 'या मार्गात ग्राहक नाहीत';
+
+  @override
+  String get dragToReorder => 'क्रम बदलण्यासाठी धरून ओढा';
+
+  @override
+  String get removeFromRoute => 'मार्गातून काढा';
+
+  @override
+  String get reports => 'अहवाल';
+
+  @override
+  String get milkSold => 'विकलेले दूध';
+
+  @override
+  String get reportNote =>
+      'विक्री = नोंदवलेले दूध × दर. मिळाले = प्रत्यक्ष मिळालेले पैसे. हा नफा नाही.';
+
+  @override
+  String get highestDues => 'सर्वाधिक बाकी';
+
+  @override
+  String get myBusiness => 'माझा दूध व्यवसाय';
+
+  @override
+  String get myHousehold => 'माझे घर';
+
+  @override
+  String get supplierMode => 'दूधवाला मोड';
+
+  @override
+  String get customerMode => 'घरगुती मोड';
+
+  @override
+  String get businessName => 'व्यवसायाचे नाव';
+
+  @override
+  String get businessNameHint => 'उदा. श्री डेअरी';
+
+  @override
+  String get business => 'व्यवसाय';
+
+  @override
+  String get mySuppliers => 'माझे दूधवाले';
+
+  @override
+  String get appearance => 'दिसणे';
+
+  @override
+  String get language => 'भाषा';
+
+  @override
+  String get largeText => 'मोठी अक्षरे';
+
+  @override
+  String get largeTextHelp => 'वाचायला सोपे';
+
+  @override
+  String get themeAuto => 'आपोआप';
+
+  @override
+  String get themeLight => 'उजळ';
+
+  @override
+  String get themeDark => 'गडद';
+
+  @override
+  String get mode => 'मोड';
+
+  @override
+  String get switchToCustomer => 'घरगुती मोडवर जा';
+
+  @override
+  String get switchToSupplier => 'दूधवाला मोडवर जा';
+
+  @override
+  String get switchHelp => 'प्रत्येक मोडच्या नोंदी वेगळ्या राहतात';
+
+  @override
+  String get privacyAndData => 'गोपनीयता आणि माहिती';
+
+  @override
+  String get dataOnPhone => 'तुमची माहिती याच फोनवर राहते';
+
+  @override
+  String get dataOnPhoneHelp =>
+      'लॉगिन नाही, इंटरनेट नको. काहीही अपलोड होत नाही.';
+
+  @override
+  String get deleteModeData => 'या मोडची माहिती काढा';
+
+  @override
+  String get deleteModeDataHelp => 'दुसऱ्या मोडवर परिणाम नाही';
+
+  @override
+  String get deleteModeDataTitle => 'सर्व नोंदी काढायच्या?';
+
+  @override
+  String get deleteModeDataMessage =>
+      'या मोडमधील सर्व नोंदी, पैसे आणि नावे या फोनवरून काढली जातील.';
+
+  @override
+  String get areYouSure => 'नक्की?';
+
+  @override
+  String get cannotUndo => 'हे परत आणता येणार नाही.';
+
+  @override
+  String get deleteForever => 'कायमचे काढा';
+
+  @override
+  String get roleQuestion => 'अॅप कसे वापरणार?';
+
+  @override
+  String get roleHelp => 'नंतर बदलता किंवा दोन्ही वापरता येईल.';
+
+  @override
+  String get roleCustomerTitle => 'मी दूध घेतो';
+
+  @override
+  String get roleCustomerBody =>
+      'घरासाठी रोजची दूध डायरी — किती द्यायचे ते अचूक कळेल.';
+
+  @override
+  String get roleSupplierTitle => 'मी दूध विकतो';
+
+  @override
+  String get roleSupplierBody => 'ग्राहक, डिलिव्हरी यादी, वसुली आणि बिल.';
+
+  @override
+  String get noLoginNote =>
+      'लॉगिन किंवा OTP नाही. इंटरनेटशिवाय चालते. नोंदी याच फोनवर राहतात.';
+
+  @override
+  String get optional => 'ऐच्छिक';
+
+  @override
+  String get continueLabel => 'पुढे';
+}
