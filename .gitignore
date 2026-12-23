@@ -43,3 +43,7 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Security rules tests (npm)
+rules_test/node_modules/
+*.log

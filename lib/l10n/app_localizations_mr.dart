@@ -167,15 +167,13 @@ class AppLocalizationsMr extends AppLocalizations {
   String get emptyCustomerTitle => 'आपला दूधवाला जोडा';
 
   @override
-  String get emptyCustomerMessage =>
-      'कोण दूध आणतो, किती आणि दर काय ते जोडा. मग रोज एका टॅपने नोंद करा.';
+  String get emptyCustomerMessage => 'कोण दूध आणतो, किती आणि दर काय ते जोडा. मग रोज एका टॅपने नोंद करा.';
 
   @override
   String get emptySupplierTitle => 'पहिला ग्राहक जोडा';
 
   @override
-  String get emptySupplierMessage =>
-      'ग्राहकांना ॲपची गरज नाही. नाव, रोजचे दूध आणि दर जोडा.';
+  String get emptySupplierMessage => 'ग्राहकांना ॲपची गरज नाही. नाव, रोजचे दूध आणि दर जोडा.';
 
   @override
   String get addSupplier => 'दूधवाला जोडा';
@@ -349,8 +347,7 @@ class AppLocalizationsMr extends AppLocalizations {
   }
 
   @override
-  String get paymentDisclaimer =>
-      'ही फक्त तुमची नोंद आहे. ॲप पैसे पाठवत किंवा तपासत नाही.';
+  String get paymentDisclaimer => 'ही फक्त तुमची नोंद आहे. ॲप पैसे पाठवत किंवा तपासत नाही.';
 
   @override
   String get monthSales => 'महिन्याची विक्री';
@@ -402,8 +399,7 @@ class AppLocalizationsMr extends AppLocalizations {
   }
 
   @override
-  String get bulkConfirmNote =>
-      'फक्त बाकी नोंदी जतन होतील. आधीच्या नोंदी बदलणार नाहीत.';
+  String get bulkConfirmNote => 'फक्त बाकी नोंदी जतन होतील. आधीच्या नोंदी बदलणार नाहीत.';
 
   @override
   String get confirmAll => 'होय, नोंदवा';
@@ -442,8 +438,7 @@ class AppLocalizationsMr extends AppLocalizations {
   String get phoneOptional => 'मोबाईल (ऐच्छिक)';
 
   @override
-  String get duplicatePhoneWarning =>
-      'हा नंबर आधीच आहे. वेगळे घर असेल तर ठीक आहे.';
+  String get duplicatePhoneWarning => 'हा नंबर आधीच आहे. वेगळे घर असेल तर ठीक आहे.';
 
   @override
   String get addressOptional => 'पत्ता / भाग (ऐच्छिक)';
@@ -500,8 +495,7 @@ class AppLocalizationsMr extends AppLocalizations {
   String get oldBalanceHelpCustomer => 'ॲप वापरण्यापूर्वीची बाकी रक्कम.';
 
   @override
-  String get oldBalanceHelpSupplier =>
-      'आजपूर्वी ग्राहकाकडे बाकी (किंवा आगाऊ) रक्कम.';
+  String get oldBalanceHelpSupplier => 'आजपूर्वी ग्राहकाकडे बाकी (किंवा आगाऊ) रक्कम.';
 
   @override
   String get customerOwes => 'ग्राहकाकडे बाकी';
@@ -603,8 +597,7 @@ class AppLocalizationsMr extends AppLocalizations {
   }
 
   @override
-  String get archiveMessage =>
-      'नवीन डिलिव्हरी दिसणार नाहीत. जुना हिशोब आणि बाकी राहील, पैसे नोंदवता येतील.';
+  String get archiveMessage => 'नवीन डिलिव्हरी दिसणार नाहीत. जुना हिशोब आणि बाकी राहील, पैसे नोंदवता येतील.';
 
   @override
   String get all => 'सर्व';
@@ -668,8 +661,7 @@ class AppLocalizationsMr extends AppLocalizations {
   String get noEntriesThisMonth => 'या महिन्यात नोंदी नाहीत';
 
   @override
-  String get statementDisclaimer =>
-      'या फोनवरील नोंदींवर आधारित. हे कर बिल नाही.';
+  String get statementDisclaimer => 'या फोनवरील नोंदींवर आधारित. हे कर बिल नाही.';
 
   @override
   String get payment => 'पैसे';
@@ -689,8 +681,7 @@ class AppLocalizationsMr extends AppLocalizations {
   String get deleteAdjustmentTitle => 'दुरुस्ती काढायची?';
 
   @override
-  String get deleteLedgerMessage =>
-      'बाकी पुन्हा मोजली जाईल. या बदलाची नोंद राहील.';
+  String get deleteLedgerMessage => 'बाकी पुन्हा मोजली जाईल. या बदलाची नोंद राहील.';
 
   @override
   String get balances => 'बाकी';
@@ -725,8 +716,7 @@ class AppLocalizationsMr extends AppLocalizations {
   String get noRoutesTitle => 'अजून मार्ग नाहीत';
 
   @override
-  String get noRoutesMessage =>
-      'गाव, सोसायटी किंवा गल्ली असे मार्ग बनवा आणि ग्राहक क्रमाने लावा.';
+  String get noRoutesMessage => 'गाव, सोसायटी किंवा गल्ली असे मार्ग बनवा आणि ग्राहक क्रमाने लावा.';
 
   @override
   String stopsCount(int count) {
@@ -765,8 +755,7 @@ class AppLocalizationsMr extends AppLocalizations {
   String get milkSold => 'विकलेले दूध';
 
   @override
-  String get reportNote =>
-      'विक्री = नोंदवलेले दूध × दर. मिळाले = प्रत्यक्ष मिळालेले पैसे. हा नफा नाही.';
+  String get reportNote => 'विक्री = नोंदवलेले दूध × दर. मिळाले = प्रत्यक्ष मिळालेले पैसे. हा नफा नाही.';
 
   @override
   String get highestDues => 'सर्वाधिक बाकी';
@@ -835,8 +824,7 @@ class AppLocalizationsMr extends AppLocalizations {
   String get dataOnPhone => 'तुमची माहिती याच फोनवर राहते';
 
   @override
-  String get dataOnPhoneHelp =>
-      'लॉगिन नाही, इंटरनेट नको. काहीही अपलोड होत नाही.';
+  String get dataOnPhoneHelp => 'लॉगिन नाही, इंटरनेट नको. काहीही अपलोड होत नाही.';
 
   @override
   String get deleteModeData => 'या मोडची माहिती काढा';
@@ -848,8 +836,7 @@ class AppLocalizationsMr extends AppLocalizations {
   String get deleteModeDataTitle => 'सर्व नोंदी काढायच्या?';
 
   @override
-  String get deleteModeDataMessage =>
-      'या मोडमधील सर्व नोंदी, पैसे आणि नावे या फोनवरून काढली जातील.';
+  String get deleteModeDataMessage => 'या मोडमधील सर्व नोंदी, पैसे आणि नावे या फोनवरून काढली जातील.';
 
   @override
   String get areYouSure => 'नक्की?';
@@ -870,8 +857,7 @@ class AppLocalizationsMr extends AppLocalizations {
   String get roleCustomerTitle => 'मी दूध घेतो';
 
   @override
-  String get roleCustomerBody =>
-      'घरासाठी रोजची दूध डायरी — किती द्यायचे ते अचूक कळेल.';
+  String get roleCustomerBody => 'घरासाठी रोजची दूध डायरी — किती द्यायचे ते अचूक कळेल.';
 
   @override
   String get roleSupplierTitle => 'मी दूध विकतो';
@@ -880,8 +866,7 @@ class AppLocalizationsMr extends AppLocalizations {
   String get roleSupplierBody => 'ग्राहक, डिलिव्हरी यादी, वसुली आणि बिल.';
 
   @override
-  String get noLoginNote =>
-      'लॉगिन किंवा OTP नाही. इंटरनेटशिवाय चालते. नोंदी याच फोनवर राहतात.';
+  String get noLoginNote => 'लॉगिन किंवा OTP नाही. इंटरनेटशिवाय चालते. नोंदी याच फोनवर राहतात.';
 
   @override
   String get optional => 'ऐच्छिक';
@@ -934,8 +919,7 @@ class AppLocalizationsMr extends AppLocalizations {
   String get restoreBackup => 'बॅकअपमधून परत आणा';
 
   @override
-  String get restoreBackupHelp =>
-      'नवीन फोनवर किंवा ॲप पुन्हा इन्स्टॉल केल्यावर वापरा.';
+  String get restoreBackupHelp => 'नवीन फोनवर किंवा ॲप पुन्हा इन्स्टॉल केल्यावर वापरा.';
 
   @override
   String get chooseBackupFile => 'बॅकअप फाइल निवडा';
@@ -975,8 +959,7 @@ class AppLocalizationsMr extends AppLocalizations {
   String get restoreDone => 'बॅकअप परत आणला';
 
   @override
-  String get restoreFailed =>
-      'परत आणता आले नाही. तुमची सध्याची माहिती बदलली नाही.';
+  String get restoreFailed => 'परत आणता आले नाही. तुमची सध्याची माहिती बदलली नाही.';
 
   @override
   String get undoRestore => 'मागचे रिस्टोअर रद्द करा';
@@ -990,12 +973,10 @@ class AppLocalizationsMr extends AppLocalizations {
   String get backupErrInvalid => 'ही दूधकार्ड बॅकअप फाइल नाही.';
 
   @override
-  String get backupErrCorrupt =>
-      'ही बॅकअप फाइल खराब झाली आहे किंवा बदलली आहे. ती वापरता येणार नाही.';
+  String get backupErrCorrupt => 'ही बॅकअप फाइल खराब झाली आहे किंवा बदलली आहे. ती वापरता येणार नाही.';
 
   @override
-  String get backupErrNewer =>
-      'हा बॅकअप दूधकार्डच्या नवीन आवृत्तीचा आहे. आधी ॲप अपडेट करा.';
+  String get backupErrNewer => 'हा बॅकअप दूधकार्डच्या नवीन आवृत्तीचा आहे. आधी ॲप अपडेट करा.';
 
   @override
   String get backupErrTooLarge => 'ही फाइल बॅकअपसाठी खूप मोठी आहे.';
@@ -1006,8 +987,7 @@ class AppLocalizationsMr extends AppLocalizations {
   }
 
   @override
-  String get errDatabase =>
-      'जतन करता आले नाही. दूधकार्ड पूर्ण बंद करून पुन्हा उघडा.';
+  String get errDatabase => 'जतन करता आले नाही. दूधकार्ड पूर्ण बंद करून पुन्हा उघडा.';
 
   @override
   String get errTryAgain => 'काहीतरी चुकले. कृपया पुन्हा प्रयत्न करा.';
@@ -1070,8 +1050,7 @@ class AppLocalizationsMr extends AppLocalizations {
   String get enterCodeTitle => 'रिकव्हरी कोड टाका';
 
   @override
-  String get enterCodeHelp =>
-      'जतन केलेला 20 अक्षरी कोड टाइप किंवा पेस्ट करा. डॅश आणि स्पेस चालतात.';
+  String get enterCodeHelp => 'जतन केलेला 20 अक्षरी कोड टाइप किंवा पेस्ट करा. डॅश आणि स्पेस चालतात.';
 
   @override
   String get useSavedCode => 'या फोनवर जतन केलेला कोड वापरा';
@@ -1097,12 +1076,10 @@ class AppLocalizationsMr extends AppLocalizations {
   String get errOffline => 'इंटरनेट नाही. कनेक्ट करून पुन्हा प्रयत्न करा.';
 
   @override
-  String get errTooMany =>
-      'खूप प्रयत्न झाले. काही मिनिटांनी पुन्हा प्रयत्न करा.';
+  String get errTooMany => 'खूप प्रयत्न झाले. काही मिनिटांनी पुन्हा प्रयत्न करा.';
 
   @override
-  String get errCloudNotReady =>
-      'क्लाउड सिंक अजून तयार नाही. नंतर प्रयत्न करा.';
+  String get errCloudNotReady => 'क्लाउड सिंक अजून तयार नाही. नंतर प्रयत्न करा.';
 
   @override
   String get syncOnTitle => 'क्लाउड सिंक चालू आहे';
@@ -1114,12 +1091,10 @@ class AppLocalizationsMr extends AppLocalizations {
   String get showRecoveryCode => 'रिकव्हरी कोड दाखवा';
 
   @override
-  String get showCodeWarning =>
-      'तुमची स्क्रीन दुसरे कोणी पाहत नाही याची खात्री करा.';
+  String get showCodeWarning => 'तुमची स्क्रीन दुसरे कोणी पाहत नाही याची खात्री करा.';
 
   @override
-  String get codeNotOnPhone =>
-      'कोड या फोनवर जतन नाही. तुम्ही जतन केलेली प्रत वापरा.';
+  String get codeNotOnPhone => 'कोड या फोनवर जतन नाही. तुम्ही जतन केलेली प्रत वापरा.';
 
   @override
   String get signOutPhone => 'या फोनवरून साइन आउट करा';
@@ -1142,12 +1117,10 @@ class AppLocalizationsMr extends AppLocalizations {
       'पुढील अपडेटमध्ये: तुमची डायरी आपोआप क्लाउडवर जतन होईल आणि आमंत्रण कोडने दूधवाला किंवा ग्राहकांशी जोडता येईल.';
 
   @override
-  String get cloudUnavailable =>
-      'क्लाउड सिंक सध्या उपलब्ध नाही. डायरी या फोनवर नेहमीप्रमाणे चालते.';
+  String get cloudUnavailable => 'क्लाउड सिंक सध्या उपलब्ध नाही. डायरी या फोनवर नेहमीप्रमाणे चालते.';
 
   @override
-  String get errLinkedReadOnly =>
-      'हे तुमचा दूधवाला नोंदवतो. बदलासाठी त्यांना सांगा.';
+  String get errLinkedReadOnly => 'हे तुमचा दूधवाला नोंदवतो. बदलासाठी त्यांना सांगा.';
 
   @override
   String get inviteCustomer => 'दूधकार्डवर आमंत्रित करा';
@@ -1163,15 +1136,13 @@ class AppLocalizationsMr extends AppLocalizations {
   String get linkJoined => 'जोडलेले';
 
   @override
-  String get linkJoinedHelp =>
-      'हा ग्राहक तुमच्या नोंदी त्याच्या दूधकार्डमध्ये लगेच पाहतो.';
+  String get linkJoinedHelp => 'हा ग्राहक तुमच्या नोंदी त्याच्या दूधकार्डमध्ये लगेच पाहतो.';
 
   @override
   String get newInviteCode => 'नवीन आमंत्रण कोड';
 
   @override
-  String get needCloudSyncHelp =>
-      'जोडण्यासाठी आधी या फोनवर क्लाउड सिंक चालू करा.';
+  String get needCloudSyncHelp => 'जोडण्यासाठी आधी या फोनवर क्लाउड सिंक चालू करा.';
 
   @override
   String inviteCodeTitle(String name) {
@@ -1179,8 +1150,7 @@ class AppLocalizationsMr extends AppLocalizations {
   }
 
   @override
-  String get inviteCodeHelp =>
-      'एकदाच चालतो, 7 दिवस वैध. ग्राहकाने दूधकार्ड उघडून → मी दूध घेतो → कोडने जोडा.';
+  String get inviteCodeHelp => 'एकदाच चालतो, 7 दिवस वैध. ग्राहकाने दूधकार्ड उघडून → मी दूध घेतो → कोडने जोडा.';
 
   @override
   String inviteShareText(String seller, String code) {
@@ -1221,12 +1191,10 @@ class AppLocalizationsMr extends AppLocalizations {
   String get errInviteNotFound => 'या कोडचे आमंत्रण सापडले नाही. कोड तपासा.';
 
   @override
-  String get errInviteUsed =>
-      'हा कोड आधीच वापरला आहे. दूधवाल्याकडून नवीन कोड घ्या.';
+  String get errInviteUsed => 'हा कोड आधीच वापरला आहे. दूधवाल्याकडून नवीन कोड घ्या.';
 
   @override
-  String get errInviteExpired =>
-      'या कोडची मुदत संपली. दूधवाल्याकडून नवीन कोड घ्या.';
+  String get errInviteExpired => 'या कोडची मुदत संपली. दूधवाल्याकडून नवीन कोड घ्या.';
 
   @override
   String get errInviteOwn => 'हे तुमचेच आमंत्रण आहे. ग्राहकाच्या फोनवर टाका.';

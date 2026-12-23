@@ -173,7 +173,7 @@ class _DeliverySheetState extends ConsumerState<DeliverySheet> {
                 isExpanded: true,
                 decoration: InputDecoration(labelText: context.counterpartyNoun(wd.role)),
                 items: [
-                  for (final c in wd.active)
+                  for (final c in wd.editable)
                     DropdownMenuItem(
                       value: c.id,
                       child: Text(wd.labelOf(c), overflow: TextOverflow.ellipsis),

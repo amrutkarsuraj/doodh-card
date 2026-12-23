@@ -59,17 +59,19 @@ class CustomerTodayScreen extends ConsumerWidget {
               _EarlierPendingBanner(onTap: () => onNavigate(1)),
               SectionTitle(date == today() ? l.todaysMilk : l.milkOn(context.fmtDay(date))),
               _DaySlots(date: date),
-              const SizedBox(height: 12),
-              OutlinedButton.icon(
-                onPressed: () => showDeliverySheet(
-                  context,
-                  date: date,
-                  extra: true,
-                  counterparty: wd.active.length == 1 ? wd.active.first : null,
+              if (wd.editable.isNotEmpty) ...[
+                const SizedBox(height: 12),
+                OutlinedButton.icon(
+                  onPressed: () => showDeliverySheet(
+                    context,
+                    date: date,
+                    extra: true,
+                    counterparty: wd.editable.length == 1 ? wd.editable.first : null,
+                  ),
+                  icon: const Icon(Icons.add),
+                  label: Text(l.addExtraMilk),
                 ),
-                icon: const Icon(Icons.add),
-                label: Text(l.addExtraMilk),
-              ),
+              ],
             ],
           );
         },

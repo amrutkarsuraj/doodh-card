@@ -127,7 +127,7 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
               ),
             ),
           ),
-          if (pending > 0) ...[
+          if (pending > 0 && (filter != null ? !isMirrorId(filter!) : wd.editable.isNotEmpty)) ...[
             const SizedBox(height: 12),
             FilledButton.tonalIcon(
               onPressed: () => _bulkFill(context, wd),
@@ -408,7 +408,8 @@ class _DayDetail extends ConsumerWidget {
               SlotRow(slot: s),
               const Divider(height: 1),
             ],
-            if (!isFuture(day)) ...[
+            if (!isFuture(day) &&
+                (counterpartyId != null ? !isMirrorId(counterpartyId!) : (wd?.editable.isNotEmpty ?? false))) ...[
               const SizedBox(height: 16),
               OutlinedButton.icon(
                 onPressed: () => showDeliverySheet(
@@ -417,7 +418,7 @@ class _DayDetail extends ConsumerWidget {
                   extra: true,
                   counterparty: counterpartyId != null
                       ? wd?.byId[counterpartyId]
-                      : (wd?.active.length == 1 ? wd!.active.first : null),
+                      : (wd?.editable.length == 1 ? wd!.editable.first : null),
                 ),
                 icon: const Icon(Icons.add),
                 label: Text(l.addExtraMilk),

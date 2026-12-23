@@ -180,8 +180,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get emptySupplierTitle => 'Add your first customer';
 
   @override
-  String get emptySupplierMessage =>
-      'Customers don\'t need the app. Add their name, daily milk and rate.';
+  String get emptySupplierMessage => 'Customers don\'t need the app. Add their name, daily milk and rate.';
 
   @override
   String get addSupplier => 'Add milkman';
@@ -240,8 +239,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get resetTitle => 'Clear entry?';
 
   @override
-  String get resetMessage =>
-      'The slot will show as pending again and totals will update.';
+  String get resetMessage => 'The slot will show as pending again and totals will update.';
 
   @override
   String get reset => 'Clear';
@@ -250,8 +248,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deleteExtraTitle => 'Delete extra milk';
 
   @override
-  String get deleteExtraMessage =>
-      'This extra line will be removed from the bill.';
+  String get deleteExtraMessage => 'This extra line will be removed from the bill.';
 
   @override
   String get delete => 'Delete';
@@ -357,8 +354,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get paymentDisclaimer =>
-      'This is your own record. The app does not move or verify money.';
+  String get paymentDisclaimer => 'This is your own record. The app does not move or verify money.';
 
   @override
   String get monthSales => 'Month sales';
@@ -450,8 +446,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get phoneOptional => 'Mobile (optional)';
 
   @override
-  String get duplicatePhoneWarning =>
-      'Another entry has this number. That\'s OK if it\'s a different home.';
+  String get duplicatePhoneWarning => 'Another entry has this number. That\'s OK if it\'s a different home.';
 
   @override
   String get addressOptional => 'Address / area (optional)';
@@ -505,12 +500,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get oldBalance => 'Old balance (optional)';
 
   @override
-  String get oldBalanceHelpCustomer =>
-      'Money pending from before you started using the app.';
+  String get oldBalanceHelpCustomer => 'Money pending from before you started using the app.';
 
   @override
-  String get oldBalanceHelpSupplier =>
-      'What the customer owed (or paid in advance) before today.';
+  String get oldBalanceHelpSupplier => 'What the customer owed (or paid in advance) before today.';
 
   @override
   String get customerOwes => 'Customer owes';
@@ -664,12 +657,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String deliveriesCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count deliveries',
-      one: '1 delivery',
-    );
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count deliveries', one: '1 delivery');
     return '$_temp0';
   }
 
@@ -689,8 +677,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noEntriesThisMonth => 'No entries this month';
 
   @override
-  String get statementDisclaimer =>
-      'Based on entries recorded on this phone. Not a tax invoice.';
+  String get statementDisclaimer => 'Based on entries recorded on this phone. Not a tax invoice.';
 
   @override
   String get payment => 'Payment';
@@ -710,8 +697,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deleteAdjustmentTitle => 'Delete adjustment?';
 
   @override
-  String get deleteLedgerMessage =>
-      'Balances will be recalculated. A record of this change is kept.';
+  String get deleteLedgerMessage => 'Balances will be recalculated. A record of this change is kept.';
 
   @override
   String get balances => 'Balances';
@@ -751,12 +737,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String stopsCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count customers',
-      one: '1 customer',
-    );
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count customers', one: '1 customer');
     return '$_temp0';
   }
 
@@ -771,8 +752,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get deleteRouteMessage =>
-      'Customers stay; they just won\'t have a route.';
+  String get deleteRouteMessage => 'Customers stay; they just won\'t have a route.';
 
   @override
   String get addCustomersToRoute => 'Add customers';
@@ -793,8 +773,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get milkSold => 'Milk sold';
 
   @override
-  String get reportNote =>
-      'Sales = milk recorded × rate. Received = money actually collected. This is not profit.';
+  String get reportNote => 'Sales = milk recorded × rate. Received = money actually collected. This is not profit.';
 
   @override
   String get highestDues => 'Highest dues';
@@ -863,8 +842,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dataOnPhone => 'Your data stays on this phone';
 
   @override
-  String get dataOnPhoneHelp =>
-      'No login, no internet needed. Nothing is uploaded.';
+  String get dataOnPhoneHelp => 'No login, no internet needed. Nothing is uploaded.';
 
   @override
   String get deleteModeData => 'Delete this mode\'s data';
@@ -898,19 +876,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get roleCustomerTitle => 'I buy milk';
 
   @override
-  String get roleCustomerBody =>
-      'Daily milk diary for your home — know exactly what you owe.';
+  String get roleCustomerBody => 'Daily milk diary for your home — know exactly what you owe.';
 
   @override
   String get roleSupplierTitle => 'I sell milk';
 
   @override
-  String get roleSupplierBody =>
-      'Customers, delivery checklist, collections and bills.';
+  String get roleSupplierBody => 'Customers, delivery checklist, collections and bills.';
 
   @override
-  String get noLoginNote =>
-      'No login or OTP. Works without internet. Your records stay on this phone.';
+  String get noLoginNote => 'No login or OTP. Works without internet. Your records stay on this phone.';
 
   @override
   String get optional => 'Optional';
@@ -932,12 +907,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String daysAgo(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count days ago',
-      one: '1 day ago',
-    );
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count days ago', one: '1 day ago');
     return '$_temp0';
   }
 
@@ -969,8 +939,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get restoreBackup => 'Restore from backup';
 
   @override
-  String get restoreBackupHelp =>
-      'Use this on a new phone, or after reinstalling the app.';
+  String get restoreBackupHelp => 'Use this on a new phone, or after reinstalling the app.';
 
   @override
   String get chooseBackupFile => 'Choose backup file';
@@ -1010,8 +979,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get restoreDone => 'Backup restored';
 
   @override
-  String get restoreFailed =>
-      'Restore failed. Your existing data was not changed.';
+  String get restoreFailed => 'Restore failed. Your existing data was not changed.';
 
   @override
   String get undoRestore => 'Undo last restore';
@@ -1025,12 +993,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get backupErrInvalid => 'This is not a DudhCard backup file.';
 
   @override
-  String get backupErrCorrupt =>
-      'This backup file is damaged or was changed. It cannot be used.';
+  String get backupErrCorrupt => 'This backup file is damaged or was changed. It cannot be used.';
 
   @override
-  String get backupErrNewer =>
-      'This backup is from a newer version of DudhCard. Please update the app first.';
+  String get backupErrNewer => 'This backup is from a newer version of DudhCard. Please update the app first.';
 
   @override
   String get backupErrTooLarge => 'This file is too large to be a backup.';
@@ -1041,8 +1007,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get errDatabase =>
-      'Couldn\'t save. Please close DudhCard completely and open it again.';
+  String get errDatabase => 'Couldn\'t save. Please close DudhCard completely and open it again.';
 
   @override
   String get errTryAgain => 'Something went wrong. Please try again.';
@@ -1105,8 +1070,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get enterCodeTitle => 'Enter recovery code';
 
   @override
-  String get enterCodeHelp =>
-      'Type or paste the 20-character code you saved. Dashes and spaces don\'t matter.';
+  String get enterCodeHelp => 'Type or paste the 20-character code you saved. Dashes and spaces don\'t matter.';
 
   @override
   String get useSavedCode => 'Use the code saved on this phone';
@@ -1123,8 +1087,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get errCodeFormat =>
-      'This code has a mistake. Please check each character.';
+  String get errCodeFormat => 'This code has a mistake. Please check each character.';
 
   @override
   String get errCodeWrong => 'No account found for this code. Please check it.';
@@ -1133,12 +1096,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get errOffline => 'No internet. Please connect and try again.';
 
   @override
-  String get errTooMany =>
-      'Too many attempts. Please wait a few minutes and try again.';
+  String get errTooMany => 'Too many attempts. Please wait a few minutes and try again.';
 
   @override
-  String get errCloudNotReady =>
-      'Cloud sync is not ready yet. Please try again later.';
+  String get errCloudNotReady => 'Cloud sync is not ready yet. Please try again later.';
 
   @override
   String get syncOnTitle => 'Cloud sync is on';
@@ -1153,8 +1114,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get showCodeWarning => 'Make sure nobody else can see your screen.';
 
   @override
-  String get codeNotOnPhone =>
-      'The code is not stored on this phone. Use the copy you saved.';
+  String get codeNotOnPhone => 'The code is not stored on this phone. Use the copy you saved.';
 
   @override
   String get signOutPhone => 'Sign out from this phone';
@@ -1177,12 +1137,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Coming next: your diary will be saved to the cloud automatically, and you can link with your milkman or customers using an invite code.';
 
   @override
-  String get cloudUnavailable =>
-      'Cloud sync is not available right now. Your diary works normally on this phone.';
+  String get cloudUnavailable => 'Cloud sync is not available right now. Your diary works normally on this phone.';
 
   @override
-  String get errLinkedReadOnly =>
-      'Your milkman records this. Ask them to change it.';
+  String get errLinkedReadOnly => 'Your milkman records this. Ask them to change it.';
 
   @override
   String get inviteCustomer => 'Invite to DudhCard';
@@ -1198,15 +1156,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get linkJoined => 'Linked';
 
   @override
-  String get linkJoinedHelp =>
-      'This customer sees your entries live in their DudhCard.';
+  String get linkJoinedHelp => 'This customer sees your entries live in their DudhCard.';
 
   @override
   String get newInviteCode => 'New invite code';
 
   @override
-  String get needCloudSyncHelp =>
-      'To link, first turn on cloud sync on this phone.';
+  String get needCloudSyncHelp => 'To link, first turn on cloud sync on this phone.';
 
   @override
   String inviteCodeTitle(String name) {
@@ -1253,20 +1209,16 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get errInviteNotFound =>
-      'No invite found for this code. Please check it.';
+  String get errInviteNotFound => 'No invite found for this code. Please check it.';
 
   @override
-  String get errInviteUsed =>
-      'This code was already used. Ask your milkman for a new one.';
+  String get errInviteUsed => 'This code was already used. Ask your milkman for a new one.';
 
   @override
-  String get errInviteExpired =>
-      'This code has expired. Ask your milkman for a new one.';
+  String get errInviteExpired => 'This code has expired. Ask your milkman for a new one.';
 
   @override
-  String get errInviteOwn =>
-      'This is your own invite. Enter it on your customer\'s phone.';
+  String get errInviteOwn => 'This is your own invite. Enter it on your customer\'s phone.';
 
   @override
   String get linkedBadge => 'Linked';

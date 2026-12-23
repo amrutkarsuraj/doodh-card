@@ -98,7 +98,7 @@ class _StatementScreenState extends ConsumerState<StatementScreen> {
                 ),
               ),
               if (pending > 0) ...[const SizedBox(height: 12), WarningBanner(text: l.incompleteWarning(pending))],
-              if (isCurrent || totals.amountDuePaise > 0) ...[
+              if (!cp.isMirror && (isCurrent || totals.amountDuePaise > 0)) ...[
                 const SizedBox(height: 12),
                 FilledButton.icon(
                   onPressed: () => showPaymentSheet(context, counterparty: cp, suggestedPaise: totals.amountDuePaise),

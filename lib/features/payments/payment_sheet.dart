@@ -92,7 +92,7 @@ class _PaymentSheetState extends ConsumerState<PaymentSheet> {
                 isExpanded: true,
                 decoration: InputDecoration(labelText: context.counterpartyNoun(wd.role)),
                 items: [
-                  for (final c in wd.counterparties)
+                  for (final c in wd.counterparties.where((c) => !c.isMirror))
                     DropdownMenuItem(
                       value: c.id,
                       child: Text(wd.labelOf(c), overflow: TextOverflow.ellipsis),
@@ -131,16 +131,25 @@ class _PaymentSheetState extends ConsumerState<PaymentSheet> {
             const SizedBox(height: 20),
             Text(l.paymentMode, style: t.textTheme.titleMedium),
             const SizedBox(height: 8),
-            SegmentedButton<String>(
-              showSelectedIcon: false,
-              segments: [
-                ButtonSegment(value: 'cash', label: Text(l.modeCash), icon: const Icon(Icons.payments_outlined)),
-                ButtonSegment(value: 'upi', label: Text(l.modeUpi), icon: const Icon(Icons.qr_code_2)),
-                ButtonSegment(value: 'bank', label: Text(l.modeBank), icon: const Icon(Icons.account_balance_outlined)),
-                ButtonSegment(value: 'other', label: Text(l.modeOther)),
+            Row(
+              children: [
+                for (final (value, label, icon) in [
+                  ('cash', l.modeCash, Icons.payments_outlined),
+                  ('upi', l.modeUpi, Icons.qr_code_2),
+                  ('bank', l.modeBank, Icons.account_balance_outlined),
+                  ('other', l.modeOther, Icons.more_horiz),
+                ]) ...[
+                  if (value != 'cash') const SizedBox(width: 8),
+                  Expanded(
+                    child: _ModeTile(
+                      label: label,
+                      icon: icon,
+                      selected: mode == value,
+                      onTap: () => setState(() => mode = value),
+                    ),
+                  ),
+                ],
               ],
-              selected: {mode},
-              onSelectionChanged: (v) => setState(() => mode = v.first),
             ),
             const SizedBox(height: 16),
             ListTile(
@@ -172,6 +181,63 @@ class _PaymentSheetState extends ConsumerState<PaymentSheet> {
               style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant),
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// One payment mode: icon above its name, large enough to tap easily and
+/// never squeezed, whatever the language.
+class _ModeTile extends StatelessWidget {
+  final String label;
+  final IconData icon;
+  final bool selected;
+  final VoidCallback onTap;
+  const _ModeTile({required this.label, required this.icon, required this.selected, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Theme.of(context);
+    final fg = selected ? t.colorScheme.onPrimaryContainer : t.colorScheme.onSurfaceVariant;
+    return Semantics(
+      button: true,
+      selected: selected,
+      label: label,
+      excludeSemantics: true,
+      child: Material(
+        color: selected ? t.colorScheme.primaryContainer : Colors.transparent,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(14),
+          side: BorderSide(
+            color: selected ? t.colorScheme.primary : t.colorScheme.outlineVariant,
+            width: selected ? 2 : 1,
+          ),
+        ),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(14),
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 4),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(icon, color: fg),
+                const SizedBox(height: 6),
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    label,
+                    maxLines: 1,
+                    style: t.textTheme.labelLarge?.copyWith(
+                      color: fg,
+                      fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
         ),
       ),
     );

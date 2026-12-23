@@ -60,6 +60,9 @@ class WorkspaceData {
 
   Role get role => Role.values.byName(workspace.role);
   List<CounterpartyView> get active => counterparties.where((c) => !c.isArchived).toList();
+
+  /// Active and editable here (not a linked seller's read-only copy).
+  List<CounterpartyView> get editable => active.where((c) => !c.isMirror).toList();
   List<CounterpartyView> get archived => counterparties.where((c) => c.isArchived).toList();
 
   /// Display label that keeps same-name counterparties distinguishable (PRD F02).
