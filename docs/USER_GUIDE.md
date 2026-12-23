@@ -1,5 +1,7 @@
 # DudhCard · दूधकार्ड — How to use the app
 
+**Language:** **English** · [मराठी](USER_GUIDE.mr.md) · [हिंदी](USER_GUIDE.hi.md)
+
 DudhCard is a milk diary for your phone. It works for both sides of a daily milk delivery:
 
 - **Buyers (households):** keep track of the milk you get every day and know exactly what you owe.

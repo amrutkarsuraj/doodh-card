@@ -1,6 +1,6 @@
 # DudhCard · दूधकार्ड
 
-**New here? Read the [user guide](docs/USER_GUIDE.md): how buyers and sellers use DudhCard, step by step.**
+**New here? Read the user guide: how buyers and sellers use DudhCard, step by step: [English](docs/USER_GUIDE.md) · [मराठी](docs/USER_GUIDE.mr.md) · [हिंदी](docs/USER_GUIDE.hi.md)**
 
 Offline-first Flutter app for daily milk accounts, built from
 `Milk_Diary_Complete_PRD_and_Workflows_v2.md` (Phase 1).
