@@ -175,7 +175,7 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get emptySupplierMessage =>
-      'ग्राहकांना अॅपची गरज नाही. नाव, रोजचे दूध आणि दर जोडा.';
+      'ग्राहकांना ॲपची गरज नाही. नाव, रोजचे दूध आणि दर जोडा.';
 
   @override
   String get addSupplier => 'दूधवाला जोडा';
@@ -350,7 +350,7 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get paymentDisclaimer =>
-      'ही फक्त तुमची नोंद आहे. अॅप पैसे पाठवत किंवा तपासत नाही.';
+      'ही फक्त तुमची नोंद आहे. ॲप पैसे पाठवत किंवा तपासत नाही.';
 
   @override
   String get monthSales => 'महिन्याची विक्री';
@@ -497,7 +497,7 @@ class AppLocalizationsMr extends AppLocalizations {
   String get oldBalance => 'जुनी बाकी (ऐच्छिक)';
 
   @override
-  String get oldBalanceHelpCustomer => 'अॅप वापरण्यापूर्वीची बाकी रक्कम.';
+  String get oldBalanceHelpCustomer => 'ॲप वापरण्यापूर्वीची बाकी रक्कम.';
 
   @override
   String get oldBalanceHelpSupplier =>
@@ -861,7 +861,7 @@ class AppLocalizationsMr extends AppLocalizations {
   String get deleteForever => 'कायमचे काढा';
 
   @override
-  String get roleQuestion => 'अॅप कसे वापरणार?';
+  String get roleQuestion => 'ॲप कसे वापरणार?';
 
   @override
   String get roleHelp => 'नंतर बदलता किंवा दोन्ही वापरता येईल.';
@@ -888,4 +888,127 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get continueLabel => 'पुढे';
+
+  @override
+  String get backupRestore => 'बॅकअप आणि रिस्टोअर';
+
+  @override
+  String get lastBackupLabel => 'शेवटचा बॅकअप';
+
+  @override
+  String get neverBackedUp => 'कधीच नाही';
+
+  @override
+  String get backupToday => 'आज';
+
+  @override
+  String daysAgo(int count) {
+    return '$count दिवसांपूर्वी';
+  }
+
+  @override
+  String get backupAdvice =>
+      'तुमच्या नोंदी फक्त या फोनवर आहेत. नियमित बॅकअप घ्या आणि Google Drive मध्ये ठेवा किंवा स्वतःला पाठवा.';
+
+  @override
+  String get backupNeededSubtitle => 'अलीकडे बॅकअप नाही — बॅकअपसाठी टॅप करा';
+
+  @override
+  String get createBackup => 'बॅकअप तयार करा';
+
+  @override
+  String get createBackupHelp =>
+      'घरगुती आणि दूधवाला दोन्ही नोंदी एका फाइलमध्ये जतन होतात. सुरक्षित ठेवण्यासाठी Google Drive, Files किंवा WhatsApp निवडा.';
+
+  @override
+  String get backupSaved => 'बॅकअप तयार झाला';
+
+  @override
+  String get backupNotSaved => 'बॅकअप जतन झाला नाही';
+
+  @override
+  String get backupPrivacyNote =>
+      'बॅकअप फाइलला पासवर्ड नाही. फाइल ज्याच्याकडे असेल तो नोंदी वाचू शकतो, म्हणून ती खाजगी ठेवा.';
+
+  @override
+  String get restoreBackup => 'बॅकअपमधून परत आणा';
+
+  @override
+  String get restoreBackupHelp =>
+      'नवीन फोनवर किंवा ॲप पुन्हा इन्स्टॉल केल्यावर वापरा.';
+
+  @override
+  String get chooseBackupFile => 'बॅकअप फाइल निवडा';
+
+  @override
+  String get pleaseWait => 'कृपया थांबा…';
+
+  @override
+  String get restorePreviewTitle => 'हा बॅकअप परत आणायचा?';
+
+  @override
+  String backupMadeOn(String date) {
+    return '$date रोजी घेतलेला बॅकअप';
+  }
+
+  @override
+  String previewCounts(int people, int deliveries, int payments) {
+    return '$people व्यक्ती · $deliveries दूध नोंदी · $payments पैसे नोंदी';
+  }
+
+  @override
+  String previewDates(String from, String to) {
+    return '$from ते $to पर्यंतच्या नोंदी';
+  }
+
+  @override
+  String get backupEmpty => 'या बॅकअपमध्ये नोंदी नाहीत.';
+
+  @override
+  String get restoreWarning =>
+      'या फोनवरील सध्याची सर्व माहिती या बॅकअपने बदलली जाईल. सध्याच्या माहितीची सुरक्षित प्रत ठेवली जाते, त्यामुळे परत बदलता येईल.';
+
+  @override
+  String get replaceAndRestore => 'बदलून परत आणा';
+
+  @override
+  String get restoreDone => 'बॅकअप परत आणला';
+
+  @override
+  String get restoreFailed =>
+      'परत आणता आले नाही. तुमची सध्याची माहिती बदलली नाही.';
+
+  @override
+  String get undoRestore => 'मागचे रिस्टोअर रद्द करा';
+
+  @override
+  String undoRestoreHelp(String date) {
+    return '$date रोजी रिस्टोअर करण्यापूर्वीची माहिती परत आणा.';
+  }
+
+  @override
+  String get backupErrInvalid => 'ही दूधकार्ड बॅकअप फाइल नाही.';
+
+  @override
+  String get backupErrCorrupt =>
+      'ही बॅकअप फाइल खराब झाली आहे किंवा बदलली आहे. ती वापरता येणार नाही.';
+
+  @override
+  String get backupErrNewer =>
+      'हा बॅकअप दूधकार्डच्या नवीन आवृत्तीचा आहे. आधी ॲप अपडेट करा.';
+
+  @override
+  String get backupErrTooLarge => 'ही फाइल बॅकअपसाठी खूप मोठी आहे.';
+
+  @override
+  String backupErrData(String detail) {
+    return 'बॅकअपमध्ये चुकीच्या नोंदी आहेत ($detail). तो वापरता येणार नाही.';
+  }
+
+  @override
+  String get errDatabase =>
+      'जतन करता आले नाही. दूधकार्ड पूर्ण बंद करून पुन्हा उघडा.';
+
+  @override
+  String get errTryAgain => 'काहीतरी चुकले. कृपया पुन्हा प्रयत्न करा.';
 }

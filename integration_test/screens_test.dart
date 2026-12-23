@@ -13,6 +13,10 @@ import 'package:milk_diary/core/dates.dart';
 import 'package:milk_diary/core/schedule.dart';
 import 'package:milk_diary/data/models.dart';
 import 'package:milk_diary/data/repository.dart';
+import 'package:milk_diary/data/backup.dart';
+import 'package:milk_diary/features/settings/backup_screen.dart';
+import 'package:path_provider/path_provider.dart';
+import 'dart:io';
 import 'package:milk_diary/state/providers.dart';
 
 Future<void> shot(WidgetTester tester, String name) async {
@@ -145,5 +149,38 @@ void main() {
     await repo.setLanguage('en');
     await tester.tap(find.byIcon(Icons.checklist_outlined));
     await shot(tester, '10_supplier_today_en');
+
+    // Backup & restore on the real device file system.
+    await tester.tap(find.byIcon(Icons.more_horiz));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('Backup & restore'), 200);
+    await tester.tap(find.text('Backup & restore'));
+    await shot(tester, '11_backup_screen');
+
+    final service = BackupService(db);
+    final export = await service.export();
+    final dir = await getApplicationDocumentsDirectory();
+    final file = File('${dir.path}/${export.fileName}');
+    await file.writeAsString(export.json, flush: true);
+    final preview = await BackupService.inspect(await file.readAsBytes(), currentSchema: db.schemaVersion);
+    expect(preview.workspaces.length, 2);
+    final before = await repo.totalsByCounterparty(
+        (await repo.workspaceForRole(Role.supplier))!.id, toBiz(monthStart(today())), toBiz(addDays(today(), 1)));
+
+    final ctx = tester.element(find.byType(BackupScreen));
+    showModalBottomSheet(context: ctx, isScrollControlled: true, builder: (_) => RestorePreviewSheet(preview: preview));
+    await shot(tester, '12_restore_preview');
+    await tester.tap(find.text('Replace and restore'));
+    await tester.pumpAndSettle();
+
+    await service.restore(preview);
+    final after = await repo.totalsByCounterparty(
+        (await repo.workspaceForRole(Role.supplier))!.id, toBiz(monthStart(today())), toBiz(addDays(today(), 1)));
+    expect({for (final e in after.entries) e.key: e.value.closingPaise},
+        {for (final e in before.entries) e.key: e.value.closingPaise});
+    await service.markBackedUp();
+    await tester.pumpAndSettle();
+    await shot(tester, '13_backup_done');
+    await file.delete();
   });
 }

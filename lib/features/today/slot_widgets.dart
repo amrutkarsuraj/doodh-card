@@ -115,35 +115,40 @@ class SlotRow extends ConsumerWidget {
               ],
             ),
             if (e == null && !future && s.expectedMl != null) ...[
-            const SizedBox(height: 12),
-            // Household view: one big primary action, two clearly labelled
-            // secondary actions (no icon-only buttons for older users).
-            FilledButton.icon(
-              style: FilledButton.styleFrom(backgroundColor: AppColors.delivered, minimumSize: const Size.fromHeight(54)),
-              onPressed: () => quickConfirm(context, ref, s),
-              icon: const Icon(Icons.check),
-              label: Text(l.gotQuantity(formatLitres(s.expectedMl!))),
-            ),
-            const SizedBox(height: 8),
-            Row(children: [
-              Expanded(
-                child: OutlinedButton.icon(
-                  onPressed: () => showDeliverySheet(context, slot: s, date: s.date),
-                  icon: const Icon(Icons.edit_outlined, size: 18),
-                  label: FittedBox(child: Text(l.change)),
+              const SizedBox(height: 12),
+              // Household view: one big primary action, two clearly labelled
+              // secondary actions (no icon-only buttons for older users).
+              FilledButton.icon(
+                style: FilledButton.styleFrom(
+                  backgroundColor: AppColors.delivered,
+                  minimumSize: const Size.fromHeight(54),
                 ),
+                onPressed: () => quickConfirm(context, ref, s),
+                icon: const Icon(Icons.check),
+                label: Text(l.gotQuantity(formatLitres(s.expectedMl!))),
               ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: OutlinedButton.icon(
-                  onPressed: () => quickSkip(context, ref, s),
-                  icon: const Icon(Icons.do_not_disturb_on_outlined, size: 18),
-                  label: FittedBox(child: Text(l.markNotDelivered)),
-                ),
+              const SizedBox(height: 8),
+              Row(
+                children: [
+                  Expanded(
+                    child: OutlinedButton.icon(
+                      onPressed: () => showDeliverySheet(context, slot: s, date: s.date),
+                      icon: const Icon(Icons.edit_outlined, size: 18),
+                      label: FittedBox(child: Text(l.change)),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: OutlinedButton.icon(
+                      onPressed: () => quickSkip(context, ref, s),
+                      icon: const Icon(Icons.do_not_disturb_on_outlined, size: 18),
+                      label: FittedBox(child: Text(l.markNotDelivered)),
+                    ),
+                  ),
+                ],
               ),
-            ]),
-          ],
-          if (e == null && future)
+            ],
+            if (e == null && future)
               Padding(
                 padding: const EdgeInsets.only(top: 6, left: 56),
                 child: Text(l.upcoming, style: t.textTheme.bodyMedium?.copyWith(color: t.colorScheme.onSurfaceVariant)),

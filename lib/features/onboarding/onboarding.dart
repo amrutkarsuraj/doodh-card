@@ -45,9 +45,7 @@ class LanguageScreen extends ConsumerWidget {
           padding: const EdgeInsets.all(24),
           children: [
             const SizedBox(height: 8),
-            Center(
-              child: Image.asset('assets/brand/logo_full.png', width: 240, semanticLabel: 'DudhCard दूधकार्ड'),
-            ),
+            Center(child: Image.asset('assets/brand/logo_full.png', width: 240, semanticLabel: 'DudhCard दूधकार्ड')),
             const SizedBox(height: 20),
             Text(
               'भाषा निवडा · भाषा चुनें · Choose language',

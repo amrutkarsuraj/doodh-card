@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:sqlite3/sqlite3.dart' show SqliteException;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../app/l10n_ext.dart';
@@ -361,8 +362,11 @@ Future<bool> runAction(BuildContext context, Future<void> Function() action, {St
     };
     messenger.showSnackBar(SnackBar(content: Text(msg), backgroundColor: AppColors.due));
     return false;
-  } catch (e) {
-    messenger.showSnackBar(SnackBar(content: Text('${l.somethingWrong}: $e'), backgroundColor: AppColors.due));
+  } catch (e, st) {
+    // Never show raw SQL or stack traces to users; keep details in the log.
+    debugPrint('runAction failed: $e\n$st');
+    final msg = e is SqliteException ? l.errDatabase : l.errTryAgain;
+    messenger.showSnackBar(SnackBar(content: Text(msg), backgroundColor: AppColors.due));
     return false;
   }
 }

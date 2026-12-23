@@ -5076,8 +5076,25 @@ class $AppSettingsTable extends AppSettings with TableInfo<$AppSettingsTable, Ap
     defaultConstraints: GeneratedColumn.constraintIsAlways('CHECK ("large_text" IN (0, 1))'),
     defaultValue: const Constant(false),
   );
+  static const VerificationMeta _lastBackupAtMeta = const VerificationMeta('lastBackupAt');
   @override
-  List<GeneratedColumn> get $columns => [id, language, activeWorkspaceId, onboardingComplete, themeMode, largeText];
+  late final GeneratedColumn<DateTime> lastBackupAt = GeneratedColumn<DateTime>(
+    'last_backup_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    language,
+    activeWorkspaceId,
+    onboardingComplete,
+    themeMode,
+    largeText,
+    lastBackupAt,
+  ];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
@@ -5111,6 +5128,9 @@ class $AppSettingsTable extends AppSettings with TableInfo<$AppSettingsTable, Ap
     if (data.containsKey('large_text')) {
       context.handle(_largeTextMeta, largeText.isAcceptableOrUnknown(data['large_text']!, _largeTextMeta));
     }
+    if (data.containsKey('last_backup_at')) {
+      context.handle(_lastBackupAtMeta, lastBackupAt.isAcceptableOrUnknown(data['last_backup_at']!, _lastBackupAtMeta));
+    }
     return context;
   }
 
@@ -5132,6 +5152,7 @@ class $AppSettingsTable extends AppSettings with TableInfo<$AppSettingsTable, Ap
       )!,
       themeMode: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}theme_mode'])!,
       largeText: attachedDatabase.typeMapping.read(DriftSqlType.bool, data['${effectivePrefix}large_text'])!,
+      lastBackupAt: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}last_backup_at']),
     );
   }
 
@@ -5148,6 +5169,7 @@ class AppSetting extends DataClass implements Insertable<AppSetting> {
   final bool onboardingComplete;
   final String themeMode;
   final bool largeText;
+  final DateTime? lastBackupAt;
   const AppSetting({
     required this.id,
     this.language,
@@ -5155,6 +5177,7 @@ class AppSetting extends DataClass implements Insertable<AppSetting> {
     required this.onboardingComplete,
     required this.themeMode,
     required this.largeText,
+    this.lastBackupAt,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -5169,6 +5192,9 @@ class AppSetting extends DataClass implements Insertable<AppSetting> {
     map['onboarding_complete'] = Variable<bool>(onboardingComplete);
     map['theme_mode'] = Variable<String>(themeMode);
     map['large_text'] = Variable<bool>(largeText);
+    if (!nullToAbsent || lastBackupAt != null) {
+      map['last_backup_at'] = Variable<DateTime>(lastBackupAt);
+    }
     return map;
   }
 
@@ -5180,6 +5206,7 @@ class AppSetting extends DataClass implements Insertable<AppSetting> {
       onboardingComplete: Value(onboardingComplete),
       themeMode: Value(themeMode),
       largeText: Value(largeText),
+      lastBackupAt: lastBackupAt == null && nullToAbsent ? const Value.absent() : Value(lastBackupAt),
     );
   }
 
@@ -5192,6 +5219,7 @@ class AppSetting extends DataClass implements Insertable<AppSetting> {
       onboardingComplete: serializer.fromJson<bool>(json['onboardingComplete']),
       themeMode: serializer.fromJson<String>(json['themeMode']),
       largeText: serializer.fromJson<bool>(json['largeText']),
+      lastBackupAt: serializer.fromJson<DateTime?>(json['lastBackupAt']),
     );
   }
   @override
@@ -5204,6 +5232,7 @@ class AppSetting extends DataClass implements Insertable<AppSetting> {
       'onboardingComplete': serializer.toJson<bool>(onboardingComplete),
       'themeMode': serializer.toJson<String>(themeMode),
       'largeText': serializer.toJson<bool>(largeText),
+      'lastBackupAt': serializer.toJson<DateTime?>(lastBackupAt),
     };
   }
 
@@ -5214,6 +5243,7 @@ class AppSetting extends DataClass implements Insertable<AppSetting> {
     bool? onboardingComplete,
     String? themeMode,
     bool? largeText,
+    Value<DateTime?> lastBackupAt = const Value.absent(),
   }) => AppSetting(
     id: id ?? this.id,
     language: language.present ? language.value : this.language,
@@ -5221,6 +5251,7 @@ class AppSetting extends DataClass implements Insertable<AppSetting> {
     onboardingComplete: onboardingComplete ?? this.onboardingComplete,
     themeMode: themeMode ?? this.themeMode,
     largeText: largeText ?? this.largeText,
+    lastBackupAt: lastBackupAt.present ? lastBackupAt.value : this.lastBackupAt,
   );
   AppSetting copyWithCompanion(AppSettingsCompanion data) {
     return AppSetting(
@@ -5230,6 +5261,7 @@ class AppSetting extends DataClass implements Insertable<AppSetting> {
       onboardingComplete: data.onboardingComplete.present ? data.onboardingComplete.value : this.onboardingComplete,
       themeMode: data.themeMode.present ? data.themeMode.value : this.themeMode,
       largeText: data.largeText.present ? data.largeText.value : this.largeText,
+      lastBackupAt: data.lastBackupAt.present ? data.lastBackupAt.value : this.lastBackupAt,
     );
   }
 
@@ -5241,13 +5273,15 @@ class AppSetting extends DataClass implements Insertable<AppSetting> {
           ..write('activeWorkspaceId: $activeWorkspaceId, ')
           ..write('onboardingComplete: $onboardingComplete, ')
           ..write('themeMode: $themeMode, ')
-          ..write('largeText: $largeText')
+          ..write('largeText: $largeText, ')
+          ..write('lastBackupAt: $lastBackupAt')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(id, language, activeWorkspaceId, onboardingComplete, themeMode, largeText);
+  int get hashCode =>
+      Object.hash(id, language, activeWorkspaceId, onboardingComplete, themeMode, largeText, lastBackupAt);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -5257,7 +5291,8 @@ class AppSetting extends DataClass implements Insertable<AppSetting> {
           other.activeWorkspaceId == this.activeWorkspaceId &&
           other.onboardingComplete == this.onboardingComplete &&
           other.themeMode == this.themeMode &&
-          other.largeText == this.largeText);
+          other.largeText == this.largeText &&
+          other.lastBackupAt == this.lastBackupAt);
 }
 
 class AppSettingsCompanion extends UpdateCompanion<AppSetting> {
@@ -5267,6 +5302,7 @@ class AppSettingsCompanion extends UpdateCompanion<AppSetting> {
   final Value<bool> onboardingComplete;
   final Value<String> themeMode;
   final Value<bool> largeText;
+  final Value<DateTime?> lastBackupAt;
   const AppSettingsCompanion({
     this.id = const Value.absent(),
     this.language = const Value.absent(),
@@ -5274,6 +5310,7 @@ class AppSettingsCompanion extends UpdateCompanion<AppSetting> {
     this.onboardingComplete = const Value.absent(),
     this.themeMode = const Value.absent(),
     this.largeText = const Value.absent(),
+    this.lastBackupAt = const Value.absent(),
   });
   AppSettingsCompanion.insert({
     this.id = const Value.absent(),
@@ -5282,6 +5319,7 @@ class AppSettingsCompanion extends UpdateCompanion<AppSetting> {
     this.onboardingComplete = const Value.absent(),
     this.themeMode = const Value.absent(),
     this.largeText = const Value.absent(),
+    this.lastBackupAt = const Value.absent(),
   });
   static Insertable<AppSetting> custom({
     Expression<int>? id,
@@ -5290,6 +5328,7 @@ class AppSettingsCompanion extends UpdateCompanion<AppSetting> {
     Expression<bool>? onboardingComplete,
     Expression<String>? themeMode,
     Expression<bool>? largeText,
+    Expression<DateTime>? lastBackupAt,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -5298,6 +5337,7 @@ class AppSettingsCompanion extends UpdateCompanion<AppSetting> {
       if (onboardingComplete != null) 'onboarding_complete': onboardingComplete,
       if (themeMode != null) 'theme_mode': themeMode,
       if (largeText != null) 'large_text': largeText,
+      if (lastBackupAt != null) 'last_backup_at': lastBackupAt,
     });
   }
 
@@ -5308,6 +5348,7 @@ class AppSettingsCompanion extends UpdateCompanion<AppSetting> {
     Value<bool>? onboardingComplete,
     Value<String>? themeMode,
     Value<bool>? largeText,
+    Value<DateTime?>? lastBackupAt,
   }) {
     return AppSettingsCompanion(
       id: id ?? this.id,
@@ -5316,6 +5357,7 @@ class AppSettingsCompanion extends UpdateCompanion<AppSetting> {
       onboardingComplete: onboardingComplete ?? this.onboardingComplete,
       themeMode: themeMode ?? this.themeMode,
       largeText: largeText ?? this.largeText,
+      lastBackupAt: lastBackupAt ?? this.lastBackupAt,
     );
   }
 
@@ -5340,6 +5382,9 @@ class AppSettingsCompanion extends UpdateCompanion<AppSetting> {
     if (largeText.present) {
       map['large_text'] = Variable<bool>(largeText.value);
     }
+    if (lastBackupAt.present) {
+      map['last_backup_at'] = Variable<DateTime>(lastBackupAt.value);
+    }
     return map;
   }
 
@@ -5351,7 +5396,8 @@ class AppSettingsCompanion extends UpdateCompanion<AppSetting> {
           ..write('activeWorkspaceId: $activeWorkspaceId, ')
           ..write('onboardingComplete: $onboardingComplete, ')
           ..write('themeMode: $themeMode, ')
-          ..write('largeText: $largeText')
+          ..write('largeText: $largeText, ')
+          ..write('lastBackupAt: $lastBackupAt')
           ..write(')'))
         .toString();
   }
@@ -9522,6 +9568,7 @@ typedef $$AppSettingsTableCreateCompanionBuilder =
       Value<bool> onboardingComplete,
       Value<String> themeMode,
       Value<bool> largeText,
+      Value<DateTime?> lastBackupAt,
     });
 typedef $$AppSettingsTableUpdateCompanionBuilder =
     AppSettingsCompanion Function({
@@ -9531,6 +9578,7 @@ typedef $$AppSettingsTableUpdateCompanionBuilder =
       Value<bool> onboardingComplete,
       Value<String> themeMode,
       Value<bool> largeText,
+      Value<DateTime?> lastBackupAt,
     });
 
 class $$AppSettingsTableFilterComposer extends Composer<_$AppDatabase, $AppSettingsTable> {
@@ -9557,6 +9605,9 @@ class $$AppSettingsTableFilterComposer extends Composer<_$AppDatabase, $AppSetti
 
   ColumnFilters<bool> get largeText =>
       $composableBuilder(column: $table.largeText, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get lastBackupAt =>
+      $composableBuilder(column: $table.lastBackupAt, builder: (column) => ColumnFilters(column));
 }
 
 class $$AppSettingsTableOrderingComposer extends Composer<_$AppDatabase, $AppSettingsTable> {
@@ -9583,6 +9634,9 @@ class $$AppSettingsTableOrderingComposer extends Composer<_$AppDatabase, $AppSet
 
   ColumnOrderings<bool> get largeText =>
       $composableBuilder(column: $table.largeText, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get lastBackupAt =>
+      $composableBuilder(column: $table.lastBackupAt, builder: (column) => ColumnOrderings(column));
 }
 
 class $$AppSettingsTableAnnotationComposer extends Composer<_$AppDatabase, $AppSettingsTable> {
@@ -9606,6 +9660,9 @@ class $$AppSettingsTableAnnotationComposer extends Composer<_$AppDatabase, $AppS
   GeneratedColumn<String> get themeMode => $composableBuilder(column: $table.themeMode, builder: (column) => column);
 
   GeneratedColumn<bool> get largeText => $composableBuilder(column: $table.largeText, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get lastBackupAt =>
+      $composableBuilder(column: $table.lastBackupAt, builder: (column) => column);
 }
 
 class $$AppSettingsTableTableManager
@@ -9639,6 +9696,7 @@ class $$AppSettingsTableTableManager
                 Value<bool> onboardingComplete = const Value.absent(),
                 Value<String> themeMode = const Value.absent(),
                 Value<bool> largeText = const Value.absent(),
+                Value<DateTime?> lastBackupAt = const Value.absent(),
               }) => AppSettingsCompanion(
                 id: id,
                 language: language,
@@ -9646,6 +9704,7 @@ class $$AppSettingsTableTableManager
                 onboardingComplete: onboardingComplete,
                 themeMode: themeMode,
                 largeText: largeText,
+                lastBackupAt: lastBackupAt,
               ),
           createCompanionCallback:
               ({
@@ -9655,6 +9714,7 @@ class $$AppSettingsTableTableManager
                 Value<bool> onboardingComplete = const Value.absent(),
                 Value<String> themeMode = const Value.absent(),
                 Value<bool> largeText = const Value.absent(),
+                Value<DateTime?> lastBackupAt = const Value.absent(),
               }) => AppSettingsCompanion.insert(
                 id: id,
                 language: language,
@@ -9662,6 +9722,7 @@ class $$AppSettingsTableTableManager
                 onboardingComplete: onboardingComplete,
                 themeMode: themeMode,
                 largeText: largeText,
+                lastBackupAt: lastBackupAt,
               ),
           withReferenceMapper: (p0) => p0.map((e) => (e.readTable(table), BaseReferences(db, table, e))).toList(),
           prefetchHooksCallback: null,

@@ -177,6 +177,7 @@ class AppSettings extends Table {
   BoolColumn get onboardingComplete => boolean().withDefault(const Constant(false))();
   TextColumn get themeMode => text().withDefault(const Constant('system'))();
   BoolColumn get largeText => boolean().withDefault(const Constant(false))();
+  DateTimeColumn get lastBackupAt => dateTime().nullable()(); // schema v2
   @override
   Set<Column> get primaryKey => {id};
 }
@@ -204,7 +205,7 @@ class AppDatabase extends _$AppDatabase {
   static QueryExecutor _open() => driftDatabase(name: 'milk_diary');
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -220,6 +221,11 @@ class AppDatabase extends _$AppDatabase {
       await customStatement('CREATE INDEX ix_cp_ws ON counterparties(workspace_id, archived_from, route_id)');
       await customStatement('CREATE INDEX ix_adj_cp_date ON adjustments(counterparty_id, business_date)');
       await into(appSettings).insert(AppSettingsCompanion.insert());
+    },
+    onUpgrade: (m, from, to) async {
+      if (from < 2) {
+        await m.addColumn(appSettings, appSettings.lastBackupAt);
+      }
     },
     beforeOpen: (details) async {
       await customStatement('PRAGMA foreign_keys = ON');

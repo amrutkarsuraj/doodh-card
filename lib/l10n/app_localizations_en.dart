@@ -917,4 +917,133 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get continueLabel => 'Continue';
+
+  @override
+  String get backupRestore => 'Backup & restore';
+
+  @override
+  String get lastBackupLabel => 'Last backup';
+
+  @override
+  String get neverBackedUp => 'Never';
+
+  @override
+  String get backupToday => 'Today';
+
+  @override
+  String daysAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days ago',
+      one: '1 day ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get backupAdvice =>
+      'Your records are only on this phone. Make a backup regularly and keep it in Google Drive or send it to yourself.';
+
+  @override
+  String get backupNeededSubtitle => 'No recent backup — tap to back up';
+
+  @override
+  String get createBackup => 'Create backup';
+
+  @override
+  String get createBackupHelp =>
+      'Saves household and supplier records into one file. Choose Google Drive, Files or WhatsApp to keep it safe.';
+
+  @override
+  String get backupSaved => 'Backup created';
+
+  @override
+  String get backupNotSaved => 'Backup was not saved';
+
+  @override
+  String get backupPrivacyNote =>
+      'The backup file has no password. Anyone who has the file can read your records, so keep it private.';
+
+  @override
+  String get restoreBackup => 'Restore from backup';
+
+  @override
+  String get restoreBackupHelp =>
+      'Use this on a new phone, or after reinstalling the app.';
+
+  @override
+  String get chooseBackupFile => 'Choose backup file';
+
+  @override
+  String get pleaseWait => 'Please wait…';
+
+  @override
+  String get restorePreviewTitle => 'Restore this backup?';
+
+  @override
+  String backupMadeOn(String date) {
+    return 'Backup made on $date';
+  }
+
+  @override
+  String previewCounts(int people, int deliveries, int payments) {
+    return '$people people · $deliveries milk entries · $payments payments';
+  }
+
+  @override
+  String previewDates(String from, String to) {
+    return 'Records from $from to $to';
+  }
+
+  @override
+  String get backupEmpty => 'This backup has no records.';
+
+  @override
+  String get restoreWarning =>
+      'Everything now on this phone will be replaced with this backup. A safety copy of your current data is kept so you can undo.';
+
+  @override
+  String get replaceAndRestore => 'Replace and restore';
+
+  @override
+  String get restoreDone => 'Backup restored';
+
+  @override
+  String get restoreFailed =>
+      'Restore failed. Your existing data was not changed.';
+
+  @override
+  String get undoRestore => 'Undo last restore';
+
+  @override
+  String undoRestoreHelp(String date) {
+    return 'Bring back the data that was on this phone before the restore on $date.';
+  }
+
+  @override
+  String get backupErrInvalid => 'This is not a DudhCard backup file.';
+
+  @override
+  String get backupErrCorrupt =>
+      'This backup file is damaged or was changed. It cannot be used.';
+
+  @override
+  String get backupErrNewer =>
+      'This backup is from a newer version of DudhCard. Please update the app first.';
+
+  @override
+  String get backupErrTooLarge => 'This file is too large to be a backup.';
+
+  @override
+  String backupErrData(String detail) {
+    return 'The backup has invalid records ($detail). It cannot be used.';
+  }
+
+  @override
+  String get errDatabase =>
+      'Couldn\'t save. Please close DudhCard completely and open it again.';
+
+  @override
+  String get errTryAgain => 'Something went wrong. Please try again.';
 }

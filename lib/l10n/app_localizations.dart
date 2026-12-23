@@ -1707,6 +1707,210 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Continue'**
   String get continueLabel;
+
+  /// No description provided for @backupRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup & restore'**
+  String get backupRestore;
+
+  /// No description provided for @lastBackupLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Last backup'**
+  String get lastBackupLabel;
+
+  /// No description provided for @neverBackedUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Never'**
+  String get neverBackedUp;
+
+  /// No description provided for @backupToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get backupToday;
+
+  /// No description provided for @daysAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day ago} other{{count} days ago}}'**
+  String daysAgo(int count);
+
+  /// No description provided for @backupAdvice.
+  ///
+  /// In en, this message translates to:
+  /// **'Your records are only on this phone. Make a backup regularly and keep it in Google Drive or send it to yourself.'**
+  String get backupAdvice;
+
+  /// No description provided for @backupNeededSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No recent backup — tap to back up'**
+  String get backupNeededSubtitle;
+
+  /// No description provided for @createBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Create backup'**
+  String get createBackup;
+
+  /// No description provided for @createBackupHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Saves household and supplier records into one file. Choose Google Drive, Files or WhatsApp to keep it safe.'**
+  String get createBackupHelp;
+
+  /// No description provided for @backupSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup created'**
+  String get backupSaved;
+
+  /// No description provided for @backupNotSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup was not saved'**
+  String get backupNotSaved;
+
+  /// No description provided for @backupPrivacyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The backup file has no password. Anyone who has the file can read your records, so keep it private.'**
+  String get backupPrivacyNote;
+
+  /// No description provided for @restoreBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore from backup'**
+  String get restoreBackup;
+
+  /// No description provided for @restoreBackupHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Use this on a new phone, or after reinstalling the app.'**
+  String get restoreBackupHelp;
+
+  /// No description provided for @chooseBackupFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose backup file'**
+  String get chooseBackupFile;
+
+  /// No description provided for @pleaseWait.
+  ///
+  /// In en, this message translates to:
+  /// **'Please wait…'**
+  String get pleaseWait;
+
+  /// No description provided for @restorePreviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore this backup?'**
+  String get restorePreviewTitle;
+
+  /// No description provided for @backupMadeOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup made on {date}'**
+  String backupMadeOn(String date);
+
+  /// No description provided for @previewCounts.
+  ///
+  /// In en, this message translates to:
+  /// **'{people} people · {deliveries} milk entries · {payments} payments'**
+  String previewCounts(int people, int deliveries, int payments);
+
+  /// No description provided for @previewDates.
+  ///
+  /// In en, this message translates to:
+  /// **'Records from {from} to {to}'**
+  String previewDates(String from, String to);
+
+  /// No description provided for @backupEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'This backup has no records.'**
+  String get backupEmpty;
+
+  /// No description provided for @restoreWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything now on this phone will be replaced with this backup. A safety copy of your current data is kept so you can undo.'**
+  String get restoreWarning;
+
+  /// No description provided for @replaceAndRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace and restore'**
+  String get replaceAndRestore;
+
+  /// No description provided for @restoreDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup restored'**
+  String get restoreDone;
+
+  /// No description provided for @restoreFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore failed. Your existing data was not changed.'**
+  String get restoreFailed;
+
+  /// No description provided for @undoRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo last restore'**
+  String get undoRestore;
+
+  /// No description provided for @undoRestoreHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Bring back the data that was on this phone before the restore on {date}.'**
+  String undoRestoreHelp(String date);
+
+  /// No description provided for @backupErrInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'This is not a DudhCard backup file.'**
+  String get backupErrInvalid;
+
+  /// No description provided for @backupErrCorrupt.
+  ///
+  /// In en, this message translates to:
+  /// **'This backup file is damaged or was changed. It cannot be used.'**
+  String get backupErrCorrupt;
+
+  /// No description provided for @backupErrNewer.
+  ///
+  /// In en, this message translates to:
+  /// **'This backup is from a newer version of DudhCard. Please update the app first.'**
+  String get backupErrNewer;
+
+  /// No description provided for @backupErrTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'This file is too large to be a backup.'**
+  String get backupErrTooLarge;
+
+  /// No description provided for @backupErrData.
+  ///
+  /// In en, this message translates to:
+  /// **'The backup has invalid records ({detail}). It cannot be used.'**
+  String backupErrData(String detail);
+
+  /// No description provided for @errDatabase.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save. Please close DudhCard completely and open it again.'**
+  String get errDatabase;
+
+  /// No description provided for @errTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Please try again.'**
+  String get errTryAgain;
 }
 
 class _AppLocalizationsDelegate

@@ -76,7 +76,6 @@ class _Root extends ConsumerWidget {
 class _Splash extends StatelessWidget {
   const _Splash();
   @override
-  Widget build(BuildContext context) => Scaffold(
-    body: Center(child: Image.asset('assets/brand/icon_app.png', width: 120)),
-  );
+  Widget build(BuildContext context) =>
+      Scaffold(body: Center(child: Image.asset('assets/brand/icon_app.png', width: 120)));
 }

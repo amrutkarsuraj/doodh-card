@@ -888,4 +888,127 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get continueLabel => 'आगे';
+
+  @override
+  String get backupRestore => 'बैकअप और रिस्टोर';
+
+  @override
+  String get lastBackupLabel => 'आखिरी बैकअप';
+
+  @override
+  String get neverBackedUp => 'कभी नहीं';
+
+  @override
+  String get backupToday => 'आज';
+
+  @override
+  String daysAgo(int count) {
+    return '$count दिन पहले';
+  }
+
+  @override
+  String get backupAdvice =>
+      'आपके रिकॉर्ड सिर्फ़ इसी फ़ोन पर हैं। नियमित बैकअप लें और Google Drive में रखें या खुद को भेजें।';
+
+  @override
+  String get backupNeededSubtitle =>
+      'हाल में बैकअप नहीं — बैकअप के लिए टैप करें';
+
+  @override
+  String get createBackup => 'बैकअप बनाएँ';
+
+  @override
+  String get createBackupHelp =>
+      'घरेलू और दूधवाला दोनों रिकॉर्ड एक फ़ाइल में सेव होते हैं। सुरक्षित रखने के लिए Google Drive, Files या WhatsApp चुनें।';
+
+  @override
+  String get backupSaved => 'बैकअप बन गया';
+
+  @override
+  String get backupNotSaved => 'बैकअप सेव नहीं हुआ';
+
+  @override
+  String get backupPrivacyNote =>
+      'बैकअप फ़ाइल पर पासवर्ड नहीं है। जिसके पास फ़ाइल होगी वह रिकॉर्ड पढ़ सकता है, इसलिए इसे निजी रखें।';
+
+  @override
+  String get restoreBackup => 'बैकअप से वापस लाएँ';
+
+  @override
+  String get restoreBackupHelp =>
+      'नए फ़ोन पर या ऐप दोबारा इंस्टॉल करने के बाद इस्तेमाल करें।';
+
+  @override
+  String get chooseBackupFile => 'बैकअप फ़ाइल चुनें';
+
+  @override
+  String get pleaseWait => 'कृपया रुकें…';
+
+  @override
+  String get restorePreviewTitle => 'यह बैकअप वापस लाएँ?';
+
+  @override
+  String backupMadeOn(String date) {
+    return '$date को बना बैकअप';
+  }
+
+  @override
+  String previewCounts(int people, int deliveries, int payments) {
+    return '$people लोग · $deliveries दूध एंट्री · $payments भुगतान';
+  }
+
+  @override
+  String previewDates(String from, String to) {
+    return '$from से $to तक के रिकॉर्ड';
+  }
+
+  @override
+  String get backupEmpty => 'इस बैकअप में कोई रिकॉर्ड नहीं है।';
+
+  @override
+  String get restoreWarning =>
+      'इस फ़ोन का अभी का सारा डेटा इस बैकअप से बदल जाएगा। अभी के डेटा की सुरक्षित कॉपी रखी जाती है, ताकि आप वापस बदल सकें।';
+
+  @override
+  String get replaceAndRestore => 'बदलें और वापस लाएँ';
+
+  @override
+  String get restoreDone => 'बैकअप वापस आ गया';
+
+  @override
+  String get restoreFailed => 'वापस नहीं ला सके। आपका मौजूदा डेटा नहीं बदला।';
+
+  @override
+  String get undoRestore => 'पिछला रिस्टोर वापस लें';
+
+  @override
+  String undoRestoreHelp(String date) {
+    return '$date के रिस्टोर से पहले का डेटा वापस लाएँ।';
+  }
+
+  @override
+  String get backupErrInvalid => 'यह दूधकार्ड बैकअप फ़ाइल नहीं है।';
+
+  @override
+  String get backupErrCorrupt =>
+      'यह बैकअप फ़ाइल खराब है या बदली गई है। इसे इस्तेमाल नहीं किया जा सकता।';
+
+  @override
+  String get backupErrNewer =>
+      'यह बैकअप दूधकार्ड के नए वर्शन का है। पहले ऐप अपडेट करें।';
+
+  @override
+  String get backupErrTooLarge => 'यह फ़ाइल बैकअप के लिए बहुत बड़ी है।';
+
+  @override
+  String backupErrData(String detail) {
+    return 'बैकअप में गलत रिकॉर्ड हैं ($detail)। इसे इस्तेमाल नहीं किया जा सकता।';
+  }
+
+  @override
+  String get errDatabase =>
+      'सेव नहीं हो सका। दूधकार्ड पूरी तरह बंद करके फिर खोलें।';
+
+  @override
+  String get errTryAgain => 'कुछ गलत हुआ। कृपया फिर से कोशिश करें।';
 }

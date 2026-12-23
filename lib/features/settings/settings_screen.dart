@@ -8,6 +8,7 @@ import '../../state/providers.dart';
 import '../../widgets/common.dart';
 import '../counterparty/counterparty_list.dart';
 import '../onboarding/onboarding.dart';
+import 'backup_screen.dart';
 import 'reports_screen.dart';
 import 'routes_screen.dart';
 
@@ -169,6 +170,21 @@ class SettingsScreen extends ConsumerWidget {
             ),
           ]),
           group(l.privacyAndData, [
+            ListTile(
+              leading: Icon(
+                backupDue(settings.lastBackupAt) ? Icons.cloud_off_outlined : Icons.cloud_done_outlined,
+                color: backupDue(settings.lastBackupAt) ? AppColors.pending : AppColors.delivered,
+              ),
+              title: Text(l.backupRestore),
+              subtitle: Text(
+                backupDue(settings.lastBackupAt)
+                    ? l.backupNeededSubtitle
+                    : '${l.lastBackupLabel}: ${lastBackupText(context, settings.lastBackupAt)}',
+                style: backupDue(settings.lastBackupAt) ? const TextStyle(color: AppColors.pending) : null,
+              ),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const BackupScreen())),
+            ),
             ListTile(
               leading: const Icon(Icons.lock_outline, color: AppColors.delivered),
               title: Text(l.dataOnPhone),

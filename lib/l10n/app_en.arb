@@ -496,5 +496,90 @@
   "roleSupplierBody": "Customers, delivery checklist, collections and bills.",
   "noLoginNote": "No login or OTP. Works without internet. Your records stay on this phone.",
   "optional": "Optional",
-  "continueLabel": "Continue"
+  "continueLabel": "Continue",
+  "backupRestore": "Backup & restore",
+  "lastBackupLabel": "Last backup",
+  "neverBackedUp": "Never",
+  "backupToday": "Today",
+  "daysAgo": "{count, plural, =1{1 day ago} other{{count} days ago}}",
+  "@daysAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "backupAdvice": "Your records are only on this phone. Make a backup regularly and keep it in Google Drive or send it to yourself.",
+  "backupNeededSubtitle": "No recent backup — tap to back up",
+  "createBackup": "Create backup",
+  "createBackupHelp": "Saves household and supplier records into one file. Choose Google Drive, Files or WhatsApp to keep it safe.",
+  "backupSaved": "Backup created",
+  "backupNotSaved": "Backup was not saved",
+  "backupPrivacyNote": "The backup file has no password. Anyone who has the file can read your records, so keep it private.",
+  "restoreBackup": "Restore from backup",
+  "restoreBackupHelp": "Use this on a new phone, or after reinstalling the app.",
+  "chooseBackupFile": "Choose backup file",
+  "pleaseWait": "Please wait…",
+  "restorePreviewTitle": "Restore this backup?",
+  "backupMadeOn": "Backup made on {date}",
+  "@backupMadeOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "previewCounts": "{people} people · {deliveries} milk entries · {payments} payments",
+  "@previewCounts": {
+    "placeholders": {
+      "people": {
+        "type": "int"
+      },
+      "deliveries": {
+        "type": "int"
+      },
+      "payments": {
+        "type": "int"
+      }
+    }
+  },
+  "previewDates": "Records from {from} to {to}",
+  "@previewDates": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "backupEmpty": "This backup has no records.",
+  "restoreWarning": "Everything now on this phone will be replaced with this backup. A safety copy of your current data is kept so you can undo.",
+  "replaceAndRestore": "Replace and restore",
+  "restoreDone": "Backup restored",
+  "restoreFailed": "Restore failed. Your existing data was not changed.",
+  "undoRestore": "Undo last restore",
+  "undoRestoreHelp": "Bring back the data that was on this phone before the restore on {date}.",
+  "@undoRestoreHelp": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "backupErrInvalid": "This is not a DudhCard backup file.",
+  "backupErrCorrupt": "This backup file is damaged or was changed. It cannot be used.",
+  "backupErrNewer": "This backup is from a newer version of DudhCard. Please update the app first.",
+  "backupErrTooLarge": "This file is too large to be a backup.",
+  "backupErrData": "The backup has invalid records ({detail}). It cannot be used.",
+  "@backupErrData": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "errDatabase": "Couldn't save. Please close DudhCard completely and open it again.",
+  "errTryAgain": "Something went wrong. Please try again."
 }
