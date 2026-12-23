@@ -1,5 +1,7 @@
 # DudhCard · दूधकार्ड
 
+**New here? Read the [user guide](docs/USER_GUIDE.md): how buyers and sellers use DudhCard, step by step.**
+
 Offline-first Flutter app for daily milk accounts, built from
 `Milk_Diary_Complete_PRD_and_Workflows_v2.md` (Phase 1).
 
@@ -50,9 +52,18 @@ lib/
 - Opening balance comes from the ledger. Dues and credits are never netted across people.
 - Future deliveries and payments are rejected.
 
+## Cloud sync and linking
+
+- Firebase project `dudhcard-app` (Auth + Firestore, Mumbai). Optional: the app runs fully offline without it.
+- Accounts use a 20-character recovery code (no phone OTP): `lib/sync/recovery_code.dart`, `account_service.dart`.
+- Linking: seller's one-time invite code → buyer joins → read-only live copy of that customer's records
+  (`lib/sync/link_service.dart`, `mirror.dart`). Security rules: `firestore.rules`.
+- Rules tests (needs Java 21+): `cd rules_test && npm install && npm test`
+
 ## Not built yet (P0 items still open)
 
-- Backup/restore file (F11) and PDF/CSV export (F09). Statements can be shared as text today.
+- Buyer dispute ("Not received"), payment confirmation, QR invites, cloud backup of the whole diary.
+- PDF/CSV export (F09). Statements can be shared as text today.
 - Local reminder notifications (F10).
 - Payment reversal/refund UI (the table and engine support it), payment edit, and a change-history viewer.
 - Fixed business time zone. It currently uses the device's local date.
