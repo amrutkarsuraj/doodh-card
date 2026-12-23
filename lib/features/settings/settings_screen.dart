@@ -4,11 +4,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/l10n_ext.dart';
 import '../../app/theme.dart';
 import '../../data/models.dart';
+import '../../sync/sync_providers.dart';
 import '../../state/providers.dart';
 import '../../widgets/common.dart';
 import '../counterparty/counterparty_list.dart';
 import '../onboarding/onboarding.dart';
 import 'backup_screen.dart';
+import 'cloud_sync_screen.dart';
 import 'reports_screen.dart';
 import 'routes_screen.dart';
 
@@ -25,6 +27,8 @@ class SettingsScreen extends ConsumerWidget {
     if (wd == null || settings == null) return const Scaffold();
     final repo = ref.read(repoProvider);
     final supplier = wd.role == Role.supplier;
+    final cloudOn = cloudAvailable;
+    final account = ref.watch(cloudAccountProvider).valueOrNull;
 
     Widget group(String title, List<Widget> children) => Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -170,9 +174,20 @@ class SettingsScreen extends ConsumerWidget {
             ),
           ]),
           group(l.privacyAndData, [
+            if (cloudOn)
+              ListTile(
+                leading: Icon(
+                  account == null ? Icons.cloud_off_outlined : Icons.cloud_done_outlined,
+                  color: account == null ? null : AppColors.delivered,
+                ),
+                title: Text(l.cloudSync),
+                subtitle: Text(account == null ? l.cloudSyncOffSubtitle : l.cloudSyncOnSubtitle(account.accountId)),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const CloudSyncScreen())),
+              ),
             ListTile(
               leading: Icon(
-                backupDue(settings.lastBackupAt) ? Icons.cloud_off_outlined : Icons.cloud_done_outlined,
+                Icons.settings_backup_restore,
                 color: backupDue(settings.lastBackupAt) ? AppColors.pending : AppColors.delivered,
               ),
               title: Text(l.backupRestore),
@@ -185,11 +200,12 @@ class SettingsScreen extends ConsumerWidget {
               trailing: const Icon(Icons.chevron_right),
               onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const BackupScreen())),
             ),
-            ListTile(
-              leading: const Icon(Icons.lock_outline, color: AppColors.delivered),
-              title: Text(l.dataOnPhone),
-              subtitle: Text(l.dataOnPhoneHelp),
-            ),
+            if (account == null)
+              ListTile(
+                leading: const Icon(Icons.lock_outline, color: AppColors.delivered),
+                title: Text(l.dataOnPhone),
+                subtitle: Text(l.dataOnPhoneHelp),
+              ),
             ListTile(
               leading: const Icon(Icons.delete_forever_outlined, color: AppColors.due),
               title: Text(l.deleteModeData, style: const TextStyle(color: AppColors.due)),

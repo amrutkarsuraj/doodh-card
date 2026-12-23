@@ -1,0 +1,34 @@
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "dudhcard-app",
+          "appId": "1:192659334066:android:71137cb7b5823916743aab",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "ios": {
+        "default": {
+          "projectId": "dudhcard-app",
+          "appId": "1:192659334066:ios:d3d1a35648a7242e743aab",
+          "uploadDebugSymbols": false,
+          "fileOutput": "ios/Runner/GoogleService-Info.plist"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "dudhcard-app",
+          "configurations": {
+            "android": "1:192659334066:android:71137cb7b5823916743aab",
+            "ios": "1:192659334066:ios:d3d1a35648a7242e743aab"
+          }
+        }
+      }
+    }
+  },
+  "firestore": {
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  }
+}

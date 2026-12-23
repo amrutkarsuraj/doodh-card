@@ -1,0 +1,22 @@
+rules_version = '2';
+
+// DudhCard security rules. Default: nobody can read or write anything.
+// Each step of cloud sync opens only what it needs.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // users/{uid}: a person's own small profile. Only they can see it.
+    match /users/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['accountId', 'createdAt', 'lastSignInAt'])
+        && request.resource.data.accountId is string
+        && request.resource.data.accountId.size() == 8;
+      allow delete: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

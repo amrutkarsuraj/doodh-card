@@ -1011,4 +1011,137 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get errTryAgain => 'काहीतरी चुकले. कृपया पुन्हा प्रयत्न करा.';
+
+  @override
+  String get cloudSync => 'क्लाउड सिंक';
+
+  @override
+  String get cloudSyncOffSubtitle => 'बंद — डायरी फक्त या फोनवर आहे';
+
+  @override
+  String cloudSyncOnSubtitle(String id) {
+    return 'चालू · खाते $id';
+  }
+
+  @override
+  String get cloudIntroTitle => 'डायरी ऑनलाइन सुरक्षित ठेवा';
+
+  @override
+  String get cloudIntroBody =>
+      'क्लाउड सिंकमुळे नवीन फोनवर डायरी परत मिळते आणि दूधवाला किंवा ग्राहकांशी जोडता येते. फोन नंबर किंवा OTP नाही — त्याऐवजी एक रिकव्हरी कोड मिळतो.';
+
+  @override
+  String get turnOnSync => 'क्लाउड सिंक चालू करा';
+
+  @override
+  String get haveRecoveryCode => 'माझ्याकडे रिकव्हरी कोड आहे';
+
+  @override
+  String get recoveryCode => 'रिकव्हरी कोड';
+
+  @override
+  String get recoveryCodeTitle => 'तुमचा रिकव्हरी कोड जपून ठेवा';
+
+  @override
+  String get recoveryCodeBody =>
+      'फोन हरवला किंवा ॲप पुन्हा इन्स्टॉल केले तर खाते परत मिळवण्याचा हा एकमेव मार्ग आहे. हा कोड कोणालाही देऊ नका.';
+
+  @override
+  String get copyCode => 'कॉपी';
+
+  @override
+  String get codeCopied => 'कोड कॉपी झाला';
+
+  @override
+  String get shareCode => 'जतन करा / स्वतःला पाठवा';
+
+  @override
+  String get savedCodeCheck => 'मी हा कोड सुरक्षित ठिकाणी जतन केला आहे';
+
+  @override
+  String get done => 'झाले';
+
+  @override
+  String recoveryShareText(String code) {
+    return 'माझा दूधकार्ड रिकव्हरी कोड: $code\nहा कोड खाजगी ठेवा. परत मिळवण्यासाठी: दूधकार्ड → सेटिंग्ज → क्लाउड सिंक → माझ्याकडे रिकव्हरी कोड आहे.';
+  }
+
+  @override
+  String get enterCodeTitle => 'रिकव्हरी कोड टाका';
+
+  @override
+  String get enterCodeHelp =>
+      'जतन केलेला 20 अक्षरी कोड टाइप किंवा पेस्ट करा. डॅश आणि स्पेस चालतात.';
+
+  @override
+  String get useSavedCode => 'या फोनवर जतन केलेला कोड वापरा';
+
+  @override
+  String get paste => 'पेस्ट';
+
+  @override
+  String get restoreAccount => 'खाते परत आणा';
+
+  @override
+  String codeProgress(int count) {
+    return '$count / 20';
+  }
+
+  @override
+  String get errCodeFormat => 'या कोडमध्ये चूक आहे. प्रत्येक अक्षर तपासा.';
+
+  @override
+  String get errCodeWrong => 'या कोडचे खाते सापडले नाही. कोड तपासा.';
+
+  @override
+  String get errOffline => 'इंटरनेट नाही. कनेक्ट करून पुन्हा प्रयत्न करा.';
+
+  @override
+  String get errTooMany =>
+      'खूप प्रयत्न झाले. काही मिनिटांनी पुन्हा प्रयत्न करा.';
+
+  @override
+  String get errCloudNotReady =>
+      'क्लाउड सिंक अजून तयार नाही. नंतर प्रयत्न करा.';
+
+  @override
+  String get syncOnTitle => 'क्लाउड सिंक चालू आहे';
+
+  @override
+  String get accountLabel => 'खाते';
+
+  @override
+  String get showRecoveryCode => 'रिकव्हरी कोड दाखवा';
+
+  @override
+  String get showCodeWarning =>
+      'तुमची स्क्रीन दुसरे कोणी पाहत नाही याची खात्री करा.';
+
+  @override
+  String get codeNotOnPhone =>
+      'कोड या फोनवर जतन नाही. तुम्ही जतन केलेली प्रत वापरा.';
+
+  @override
+  String get signOutPhone => 'या फोनवरून साइन आउट करा';
+
+  @override
+  String get signOutWarning =>
+      'तुमचे क्लाउड खाते सुरक्षित राहील, पण पुन्हा वापरण्यासाठी रिकव्हरी कोड लागेल. कोड जतन केला आहे का?';
+
+  @override
+  String get signedOut => 'या फोनवरून साइन आउट झाले';
+
+  @override
+  String get accountRestored => 'खाते परत आले';
+
+  @override
+  String get accountCreated => 'क्लाउड सिंक चालू झाले';
+
+  @override
+  String get comingNextNote =>
+      'पुढील अपडेटमध्ये: तुमची डायरी आपोआप क्लाउडवर जतन होईल आणि आमंत्रण कोडने दूधवाला किंवा ग्राहकांशी जोडता येईल.';
+
+  @override
+  String get cloudUnavailable =>
+      'क्लाउड सिंक सध्या उपलब्ध नाही. डायरी या फोनवर नेहमीप्रमाणे चालते.';
 }

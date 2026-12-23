@@ -581,5 +581,65 @@
     }
   },
   "errDatabase": "Couldn't save. Please close DudhCard completely and open it again.",
-  "errTryAgain": "Something went wrong. Please try again."
+  "errTryAgain": "Something went wrong. Please try again.",
+  "cloudSync": "Cloud sync",
+  "cloudSyncOffSubtitle": "Off — your diary is only on this phone",
+  "cloudSyncOnSubtitle": "On · Account {id}",
+  "@cloudSyncOnSubtitle": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "cloudIntroTitle": "Keep your diary safe online",
+  "cloudIntroBody": "With cloud sync you get your diary back on a new phone, and you can link with your milkman or customers. No phone number or OTP — you get a recovery code instead.",
+  "turnOnSync": "Turn on cloud sync",
+  "haveRecoveryCode": "I already have a recovery code",
+  "recoveryCode": "Recovery code",
+  "recoveryCodeTitle": "Save your recovery code",
+  "recoveryCodeBody": "This code is the only way to get your account back if you lose this phone or reinstall the app. Don't share it with anyone.",
+  "copyCode": "Copy",
+  "codeCopied": "Code copied",
+  "shareCode": "Save / send to myself",
+  "savedCodeCheck": "I have saved this code somewhere safe",
+  "done": "Done",
+  "recoveryShareText": "My DudhCard recovery code: {code}\nKeep it private. To restore: DudhCard → Settings → Cloud sync → I already have a recovery code.",
+  "@recoveryShareText": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "enterCodeTitle": "Enter recovery code",
+  "enterCodeHelp": "Type or paste the 20-character code you saved. Dashes and spaces don't matter.",
+  "useSavedCode": "Use the code saved on this phone",
+  "paste": "Paste",
+  "restoreAccount": "Restore account",
+  "codeProgress": "{count} / 20",
+  "@codeProgress": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "errCodeFormat": "This code has a mistake. Please check each character.",
+  "errCodeWrong": "No account found for this code. Please check it.",
+  "errOffline": "No internet. Please connect and try again.",
+  "errTooMany": "Too many attempts. Please wait a few minutes and try again.",
+  "errCloudNotReady": "Cloud sync is not ready yet. Please try again later.",
+  "syncOnTitle": "Cloud sync is on",
+  "accountLabel": "Account",
+  "showRecoveryCode": "Show recovery code",
+  "showCodeWarning": "Make sure nobody else can see your screen.",
+  "codeNotOnPhone": "The code is not stored on this phone. Use the copy you saved.",
+  "signOutPhone": "Sign out from this phone",
+  "signOutWarning": "Your cloud account stays safe, but you will need your recovery code to use it again. Have you saved the code?",
+  "signedOut": "Signed out from this phone",
+  "accountRestored": "Account restored",
+  "accountCreated": "Cloud sync is on",
+  "comingNextNote": "Coming next: your diary will be saved to the cloud automatically, and you can link with your milkman or customers using an invite code.",
+  "cloudUnavailable": "Cloud sync is not available right now. Your diary works normally on this phone."
 }

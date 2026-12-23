@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "192659334066",
+    "project_id": "dudhcard-app",
+    "storage_bucket": "dudhcard-app.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:192659334066:android:71137cb7b5823916743aab",
+        "android_client_info": {
+          "package_name": "in.milkdiary.milk_diary"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDvNui-gxMUuqF9ASLAVJEhGnBGzl9nGRM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

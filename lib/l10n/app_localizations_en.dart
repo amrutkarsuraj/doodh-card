@@ -1046,4 +1046,137 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errTryAgain => 'Something went wrong. Please try again.';
+
+  @override
+  String get cloudSync => 'Cloud sync';
+
+  @override
+  String get cloudSyncOffSubtitle => 'Off — your diary is only on this phone';
+
+  @override
+  String cloudSyncOnSubtitle(String id) {
+    return 'On · Account $id';
+  }
+
+  @override
+  String get cloudIntroTitle => 'Keep your diary safe online';
+
+  @override
+  String get cloudIntroBody =>
+      'With cloud sync you get your diary back on a new phone, and you can link with your milkman or customers. No phone number or OTP — you get a recovery code instead.';
+
+  @override
+  String get turnOnSync => 'Turn on cloud sync';
+
+  @override
+  String get haveRecoveryCode => 'I already have a recovery code';
+
+  @override
+  String get recoveryCode => 'Recovery code';
+
+  @override
+  String get recoveryCodeTitle => 'Save your recovery code';
+
+  @override
+  String get recoveryCodeBody =>
+      'This code is the only way to get your account back if you lose this phone or reinstall the app. Don\'t share it with anyone.';
+
+  @override
+  String get copyCode => 'Copy';
+
+  @override
+  String get codeCopied => 'Code copied';
+
+  @override
+  String get shareCode => 'Save / send to myself';
+
+  @override
+  String get savedCodeCheck => 'I have saved this code somewhere safe';
+
+  @override
+  String get done => 'Done';
+
+  @override
+  String recoveryShareText(String code) {
+    return 'My DudhCard recovery code: $code\nKeep it private. To restore: DudhCard → Settings → Cloud sync → I already have a recovery code.';
+  }
+
+  @override
+  String get enterCodeTitle => 'Enter recovery code';
+
+  @override
+  String get enterCodeHelp =>
+      'Type or paste the 20-character code you saved. Dashes and spaces don\'t matter.';
+
+  @override
+  String get useSavedCode => 'Use the code saved on this phone';
+
+  @override
+  String get paste => 'Paste';
+
+  @override
+  String get restoreAccount => 'Restore account';
+
+  @override
+  String codeProgress(int count) {
+    return '$count / 20';
+  }
+
+  @override
+  String get errCodeFormat =>
+      'This code has a mistake. Please check each character.';
+
+  @override
+  String get errCodeWrong => 'No account found for this code. Please check it.';
+
+  @override
+  String get errOffline => 'No internet. Please connect and try again.';
+
+  @override
+  String get errTooMany =>
+      'Too many attempts. Please wait a few minutes and try again.';
+
+  @override
+  String get errCloudNotReady =>
+      'Cloud sync is not ready yet. Please try again later.';
+
+  @override
+  String get syncOnTitle => 'Cloud sync is on';
+
+  @override
+  String get accountLabel => 'Account';
+
+  @override
+  String get showRecoveryCode => 'Show recovery code';
+
+  @override
+  String get showCodeWarning => 'Make sure nobody else can see your screen.';
+
+  @override
+  String get codeNotOnPhone =>
+      'The code is not stored on this phone. Use the copy you saved.';
+
+  @override
+  String get signOutPhone => 'Sign out from this phone';
+
+  @override
+  String get signOutWarning =>
+      'Your cloud account stays safe, but you will need your recovery code to use it again. Have you saved the code?';
+
+  @override
+  String get signedOut => 'Signed out from this phone';
+
+  @override
+  String get accountRestored => 'Account restored';
+
+  @override
+  String get accountCreated => 'Cloud sync is on';
+
+  @override
+  String get comingNextNote =>
+      'Coming next: your diary will be saved to the cloud automatically, and you can link with your milkman or customers using an invite code.';
+
+  @override
+  String get cloudUnavailable =>
+      'Cloud sync is not available right now. Your diary works normally on this phone.';
 }

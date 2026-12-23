@@ -1911,6 +1911,240 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Something went wrong. Please try again.'**
   String get errTryAgain;
+
+  /// No description provided for @cloudSync.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud sync'**
+  String get cloudSync;
+
+  /// No description provided for @cloudSyncOffSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Off — your diary is only on this phone'**
+  String get cloudSyncOffSubtitle;
+
+  /// No description provided for @cloudSyncOnSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'On · Account {id}'**
+  String cloudSyncOnSubtitle(String id);
+
+  /// No description provided for @cloudIntroTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep your diary safe online'**
+  String get cloudIntroTitle;
+
+  /// No description provided for @cloudIntroBody.
+  ///
+  /// In en, this message translates to:
+  /// **'With cloud sync you get your diary back on a new phone, and you can link with your milkman or customers. No phone number or OTP — you get a recovery code instead.'**
+  String get cloudIntroBody;
+
+  /// No description provided for @turnOnSync.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on cloud sync'**
+  String get turnOnSync;
+
+  /// No description provided for @haveRecoveryCode.
+  ///
+  /// In en, this message translates to:
+  /// **'I already have a recovery code'**
+  String get haveRecoveryCode;
+
+  /// No description provided for @recoveryCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Recovery code'**
+  String get recoveryCode;
+
+  /// No description provided for @recoveryCodeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Save your recovery code'**
+  String get recoveryCodeTitle;
+
+  /// No description provided for @recoveryCodeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This code is the only way to get your account back if you lose this phone or reinstall the app. Don\'t share it with anyone.'**
+  String get recoveryCodeBody;
+
+  /// No description provided for @copyCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get copyCode;
+
+  /// No description provided for @codeCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Code copied'**
+  String get codeCopied;
+
+  /// No description provided for @shareCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Save / send to myself'**
+  String get shareCode;
+
+  /// No description provided for @savedCodeCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'I have saved this code somewhere safe'**
+  String get savedCodeCheck;
+
+  /// No description provided for @done.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get done;
+
+  /// No description provided for @recoveryShareText.
+  ///
+  /// In en, this message translates to:
+  /// **'My DudhCard recovery code: {code}\nKeep it private. To restore: DudhCard → Settings → Cloud sync → I already have a recovery code.'**
+  String recoveryShareText(String code);
+
+  /// No description provided for @enterCodeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter recovery code'**
+  String get enterCodeTitle;
+
+  /// No description provided for @enterCodeHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Type or paste the 20-character code you saved. Dashes and spaces don\'t matter.'**
+  String get enterCodeHelp;
+
+  /// No description provided for @useSavedCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the code saved on this phone'**
+  String get useSavedCode;
+
+  /// No description provided for @paste.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste'**
+  String get paste;
+
+  /// No description provided for @restoreAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore account'**
+  String get restoreAccount;
+
+  /// No description provided for @codeProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} / 20'**
+  String codeProgress(int count);
+
+  /// No description provided for @errCodeFormat.
+  ///
+  /// In en, this message translates to:
+  /// **'This code has a mistake. Please check each character.'**
+  String get errCodeFormat;
+
+  /// No description provided for @errCodeWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'No account found for this code. Please check it.'**
+  String get errCodeWrong;
+
+  /// No description provided for @errOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet. Please connect and try again.'**
+  String get errOffline;
+
+  /// No description provided for @errTooMany.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many attempts. Please wait a few minutes and try again.'**
+  String get errTooMany;
+
+  /// No description provided for @errCloudNotReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud sync is not ready yet. Please try again later.'**
+  String get errCloudNotReady;
+
+  /// No description provided for @syncOnTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud sync is on'**
+  String get syncOnTitle;
+
+  /// No description provided for @accountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get accountLabel;
+
+  /// No description provided for @showRecoveryCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Show recovery code'**
+  String get showRecoveryCode;
+
+  /// No description provided for @showCodeWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Make sure nobody else can see your screen.'**
+  String get showCodeWarning;
+
+  /// No description provided for @codeNotOnPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'The code is not stored on this phone. Use the copy you saved.'**
+  String get codeNotOnPhone;
+
+  /// No description provided for @signOutPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out from this phone'**
+  String get signOutPhone;
+
+  /// No description provided for @signOutWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Your cloud account stays safe, but you will need your recovery code to use it again. Have you saved the code?'**
+  String get signOutWarning;
+
+  /// No description provided for @signedOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed out from this phone'**
+  String get signedOut;
+
+  /// No description provided for @accountRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'Account restored'**
+  String get accountRestored;
+
+  /// No description provided for @accountCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud sync is on'**
+  String get accountCreated;
+
+  /// No description provided for @comingNextNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming next: your diary will be saved to the cloud automatically, and you can link with your milkman or customers using an invite code.'**
+  String get comingNextNote;
+
+  /// No description provided for @cloudUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud sync is not available right now. Your diary works normally on this phone.'**
+  String get cloudUnavailable;
 }
 
 class _AppLocalizationsDelegate
