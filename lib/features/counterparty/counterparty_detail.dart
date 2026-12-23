@@ -13,6 +13,7 @@ import '../../widgets/common.dart';
 import '../bills/statement_screen.dart';
 import '../calendar/calendar_screen.dart';
 import '../payments/payment_sheet.dart';
+import '../link/link_screens.dart';
 import 'counterparty_form.dart';
 
 class CounterpartyDetailScreen extends ConsumerWidget {
@@ -34,21 +35,23 @@ class CounterpartyDetailScreen extends ConsumerWidget {
       appBar: AppBar(
         title: Text(wd.labelOf(cp)),
         actions: [
-          IconButton(
-            tooltip: l.edit,
-            onPressed: () => openCounterpartyForm(context, edit: cp),
-            icon: const Icon(Icons.edit_outlined),
-          ),
-          PopupMenuButton<String>(
-            onSelected: (v) => _menu(context, ref, wd, cp, v),
-            itemBuilder: (_) => [
-              PopupMenuItem(value: 'adjust', child: Text(l.balanceCorrection)),
-              PopupMenuItem(
-                value: cp.isArchived ? 'reactivate' : 'archive',
-                child: Text(cp.isArchived ? l.reactivate : l.archive),
-              ),
-            ],
-          ),
+          if (!cp.isMirror) ...[
+            IconButton(
+              tooltip: l.edit,
+              onPressed: () => openCounterpartyForm(context, edit: cp),
+              icon: const Icon(Icons.edit_outlined),
+            ),
+            PopupMenuButton<String>(
+              onSelected: (v) => _menu(context, ref, wd, cp, v),
+              itemBuilder: (_) => [
+                PopupMenuItem(value: 'adjust', child: Text(l.balanceCorrection)),
+                PopupMenuItem(
+                  value: cp.isArchived ? 'reactivate' : 'archive',
+                  child: Text(cp.isArchived ? l.reactivate : l.archive),
+                ),
+              ],
+            ),
+          ],
         ],
       ),
       body: ListView(
@@ -108,15 +111,17 @@ class CounterpartyDetailScreen extends ConsumerWidget {
                   const SizedBox(height: 16),
                   Row(
                     children: [
-                      Expanded(
-                        child: FilledButton.icon(
-                          onPressed: () =>
-                              showPaymentSheet(context, counterparty: cp, suggestedPaise: totals.amountDuePaise),
-                          icon: const Icon(Icons.currency_rupee),
-                          label: FittedBox(child: Text(supplier ? l.collect : l.pay)),
+                      if (!cp.isMirror) ...[
+                        Expanded(
+                          child: FilledButton.icon(
+                            onPressed: () =>
+                                showPaymentSheet(context, counterparty: cp, suggestedPaise: totals.amountDuePaise),
+                            icon: const Icon(Icons.currency_rupee),
+                            label: FittedBox(child: Text(supplier ? l.collect : l.pay)),
+                          ),
                         ),
-                      ),
-                      const SizedBox(width: 8),
+                        const SizedBox(width: 8),
+                      ],
                       Expanded(
                         child: OutlinedButton.icon(
                           onPressed: () => Navigator.push(
@@ -144,6 +149,11 @@ class CounterpartyDetailScreen extends ConsumerWidget {
               ),
             ),
           ),
+          if (cp.isMirror) ...[const SizedBox(height: 12), MirrorBanner(sellerName: cp.name)],
+          if (supplier && !cp.isArchived) ...[
+            const SizedBox(height: 12),
+            LinkCard(cp: cp, sellerName: wd.workspace.displayName),
+          ],
           SectionTitle(l.milkPlan),
           for (final item in cp.items) _PlanCard(cp: cp, item: item, wsId: wd.workspace.id),
           _PausesSection(cp: cp),

@@ -266,6 +266,7 @@ class LedgerRepository {
     String? note,
     String? routeId,
   }) async {
+    _guard(cpId);
     if (name.trim().isEmpty) throw ValidationError('name');
     await (db.update(db.counterparties)..where((t) => t.id.equals(cpId))).write(
       CounterpartiesCompanion(
@@ -278,12 +279,15 @@ class LedgerRepository {
     );
   }
 
-  Future<void> setItemType(String itemId, String type) =>
-      (db.update(db.milkItems)..where((t) => t.id.equals(itemId))).write(MilkItemsCompanion(type: Value(type)));
+  Future<void> setItemType(String itemId, String type) async {
+    _guard(itemId);
+    await (db.update(db.milkItems)..where((t) => t.id.equals(itemId))).write(MilkItemsCompanion(type: Value(type)));
+  }
 
   /// Adds or replaces the rate version for [effectiveFrom]. Recorded entries
   /// keep their snapshot (PRD F06, T10).
   Future<void> setRate(String wsId, String itemId, BizDate effectiveFrom, int paise) => db.transaction(() async {
+    _guard(itemId);
     if (paise < 0 || paise > maxRatePaisePerLitre) throw ValidationError('rate');
     final existing = await (db.select(
       db.rates,
@@ -311,6 +315,7 @@ class LedgerRepository {
   Future<void> setSchedule(String wsId, String itemId, Shift shift, BizDate effectiveFrom, int ml, int mask) =>
       db.transaction(() async {
         if (ml < 0 || ml > maxDeliveryMl) throw ValidationError('quantity');
+        _guard(itemId);
         await (db.delete(db.scheduleVersions)..where(
               (t) => t.milkItemId.equals(itemId) & t.shift.equals(shift.name) & t.effectiveFrom.equals(effectiveFrom),
             ))
@@ -333,6 +338,7 @@ class LedgerRepository {
 
   Future<void> addPause(String wsId, CounterpartyView cp, BizDate start, BizDate end, {String? note}) => db.transaction(
     () async {
+      _guard(cp.id);
       if (end.compareTo(start) < 0) throw ValidationError('range');
       for (final i in cp.items) {
         await db
@@ -351,9 +357,13 @@ class LedgerRepository {
             ..orderBy([(t) => OrderingTerm.desc(t.startDate)]))
           .get();
 
-  Future<void> removePause(String pauseId) => (db.delete(db.pauses)..where((t) => t.id.equals(pauseId))).go();
+  Future<void> removePause(String pauseId) async {
+    _guard(pauseId);
+    await (db.delete(db.pauses)..where((t) => t.id.equals(pauseId))).go();
+  }
 
   Future<void> archiveCounterparty(String wsId, String cpId, BizDate from) async {
+    _guard(cpId);
     await (db.update(
       db.counterparties,
     )..where((t) => t.id.equals(cpId))).write(CounterpartiesCompanion(archivedFrom: Value(from)));
@@ -363,6 +373,7 @@ class LedgerRepository {
   /// Reactivation starts a fresh schedule today; the archived gap is paused so
   /// it never shows as pending.
   Future<void> reactivateCounterparty(String wsId, CounterpartyView cp) => db.transaction(() async {
+    _guard(cp.id);
     final from = cp.cp.archivedFrom;
     final t = todayBiz();
     if (from != null && from.compareTo(t) < 0) {
@@ -547,6 +558,7 @@ class LedgerRepository {
   }) => db.transaction(() async {
     _checkDate(date);
     if (ml < 0 || ml > maxDeliveryMl) throw ValidationError('quantity');
+    _guard(itemId);
     final skipped = ml == 0;
     if (!skipped && ratePaise == null) throw ValidationError('rate');
     final amount = skipped ? 0 : lineAmountPaise(ml, ratePaise!);
@@ -606,6 +618,7 @@ class LedgerRepository {
     String? note,
     String? editEntryId,
   }) => db.transaction(() async {
+    _guard(itemId);
     _checkDate(date);
     if (ml <= 0 || ml > maxDeliveryMl) throw ValidationError('quantity');
     final amount = lineAmountPaise(ml, ratePaise);
@@ -646,6 +659,7 @@ class LedgerRepository {
 
   /// Resets a scheduled slot to pending, or removes an extra line (soft void).
   Future<void> voidEntry(String wsId, String entryId) async {
+    _guard(entryId);
     await (db.update(db.deliveryEntries)..where((t) => t.id.equals(entryId))).write(
       DeliveryEntriesCompanion(voidedAt: Value(_now), updatedAt: Value(_now)),
     );
@@ -657,6 +671,7 @@ class LedgerRepository {
     var n = 0;
     for (final s in slots) {
       if (s.shift == null || s.expectedMl == null || s.ratePaise == null) continue;
+      if (isMirrorId(s.item.id)) continue;
       final d = toBiz(s.date);
       _checkDate(d);
       final exists =
@@ -704,6 +719,7 @@ class LedgerRepository {
   }) async {
     _checkDate(date);
     if (paise <= 0 || paise > maxPaymentPaise) throw ValidationError('amount');
+    _guard(cpId);
     final id = newId();
     await db
         .into(db.payments)
@@ -722,6 +738,7 @@ class LedgerRepository {
   }
 
   Future<void> voidPayment(String wsId, String paymentId) async {
+    _guard(paymentId);
     await (db.update(
       db.payments,
     )..where((t) => t.id.equals(paymentId))).write(PaymentsCompanion(voidedAt: Value(_now)));
@@ -729,6 +746,7 @@ class LedgerRepository {
   }
 
   Future<void> addAdjustment(String wsId, String cpId, BizDate date, int signedPaise, String reason) async {
+    _guard(cpId);
     if (signedPaise == 0) throw ValidationError('amount');
     final id = newId();
     await db
@@ -748,6 +766,7 @@ class LedgerRepository {
   }
 
   Future<void> voidAdjustment(String wsId, String id) async {
+    _guard(id);
     await (db.update(db.adjustments)..where((t) => t.id.equals(id))).write(AdjustmentsCompanion(voidedAt: Value(_now)));
     await _log(wsId, 'adjustment', id, 'void');
   }
@@ -999,6 +1018,10 @@ class LedgerRepository {
       ),
     );
   });
+
+  void _guard(String id) {
+    if (isMirrorId(id)) throw ValidationError('linked');
+  }
 
   String? _blank(String? s) => (s == null || s.trim().isEmpty) ? null : s.trim();
 }

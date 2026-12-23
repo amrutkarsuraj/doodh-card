@@ -40,6 +40,11 @@ class Counterparties extends Table {
   TextColumn get startDate => text()();
   TextColumn get archivedFrom => text().nullable()();
   DateTimeColumn get createdAt => dateTime()();
+
+  /// Cloud link with the other side (schema v3). On a seller's customer it
+  /// names the link they created; on a buyer's milkman it marks a read-only
+  /// mirror of the seller's records.
+  TextColumn get linkId => text().nullable()();
   @override
   Set<Column> get primaryKey => {id};
   @override
@@ -170,6 +175,16 @@ class ChangeEvents extends Table {
   DateTimeColumn get changedAt => dateTime()();
 }
 
+/// What the seller last uploaded for each link (schema v3), so only changed
+/// rows are written again. A cache: safe to clear, never backed up.
+class SyncHashes extends Table {
+  TextColumn get linkId => text()();
+  TextColumn get docId => text()();
+  TextColumn get hash => text()();
+  @override
+  Set<Column> get primaryKey => {linkId, docId};
+}
+
 class AppSettings extends Table {
   IntColumn get id => integer().withDefault(const Constant(1))();
   TextColumn get language => text().nullable()(); // en | mr | hi
@@ -197,6 +212,7 @@ class AppSettings extends Table {
     Adjustments,
     ChangeEvents,
     AppSettings,
+    SyncHashes,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -205,7 +221,7 @@ class AppDatabase extends _$AppDatabase {
   static QueryExecutor _open() => driftDatabase(name: 'milk_diary');
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -225,6 +241,10 @@ class AppDatabase extends _$AppDatabase {
     onUpgrade: (m, from, to) async {
       if (from < 2) {
         await m.addColumn(appSettings, appSettings.lastBackupAt);
+      }
+      if (from < 3) {
+        await m.addColumn(counterparties, counterparties.linkId);
+        await m.createTable(syncHashes);
       }
     },
     beforeOpen: (details) async {

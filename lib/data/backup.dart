@@ -132,6 +132,8 @@ class BackupService {
   /// Replaces ALL local data with [p] in a single transaction. If anything
   /// fails, the transaction rolls back and existing data is untouched.
   Future<void> restore(BackupPreview p) => db.transaction(() async {
+    // Upload cache describes the old data; clear it so links re-upload.
+    await db.delete(db.syncHashes).go();
     for (final s in _specs.reversed) {
       await db.delete(s.table(db)).go();
     }

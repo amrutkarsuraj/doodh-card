@@ -15,6 +15,74 @@ service cloud.firestore {
       allow delete: if false;
     }
 
+    function signedIn() { return request.auth != null; }
+    function linkDoc(linkId) { return get(/databases/$(database)/documents/links/$(linkId)); }
+    function isMember(link) {
+      return signedIn() && (link.data.sellerUid == request.auth.uid || link.data.buyerUid == request.auth.uid);
+    }
+
+    // links/{linkId}: one seller ↔ one buyer. Only those two can see it.
+    match /links/{linkId} {
+      // (Reading a link id that does not exist reveals nothing; allowing it
+      // lets the seller check before creating.)
+      allow read: if signedIn()
+        && (resource == null
+          || resource.data.sellerUid == request.auth.uid
+          || resource.data.buyerUid == request.auth.uid);
+
+      // The seller creates it, with no buyer yet.
+      allow create: if signedIn()
+        && request.resource.data.sellerUid == request.auth.uid
+        && request.resource.data.buyerUid == null
+        && request.resource.data.keys().hasOnly(['sellerUid', 'buyerUid', 'sellerName', 'customerName', 'createdAt']);
+
+      // The seller may rename; they can never set or change the buyer.
+      allow update: if signedIn()
+        && resource.data.sellerUid == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['sellerName', 'customerName']);
+
+      // A buyer joins only by using an unused, unexpired invite for this
+      // link in the same write (checked against the invite after the write).
+      allow update: if signedIn()
+        && resource.data.sellerUid != request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['buyerUid', 'buyerInvite', 'joinedAt'])
+        && request.resource.data.buyerUid == request.auth.uid
+        && get(/databases/$(database)/documents/invites/$(request.resource.data.buyerInvite)).data.used == false
+        && get(/databases/$(database)/documents/invites/$(request.resource.data.buyerInvite)).data.linkId == linkId
+        && getAfter(/databases/$(database)/documents/invites/$(request.resource.data.buyerInvite)).data.usedBy == request.auth.uid;
+
+      allow delete: if false;
+
+      // The customer's records: written by the seller, read by both.
+      match /rows/{rowId} {
+        allow read: if isMember(linkDoc(linkId));
+        allow write: if signedIn() && linkDoc(linkId).data.sellerUid == request.auth.uid;
+      }
+    }
+
+    // invites/{code}: one-time, 7-day code. Fetched by exact code only.
+    match /invites/{code} {
+      allow get: if signedIn();
+      allow list: if false;
+
+      allow create: if signedIn()
+        && request.resource.data.sellerUid == request.auth.uid
+        && request.resource.data.used == false
+        && linkDoc(request.resource.data.linkId).data.sellerUid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['sellerUid', 'linkId', 'sellerName', 'customerName', 'startDate', 'createdAt', 'expiresAt', 'used']);
+
+      // Using it: once, before it expires, not by the seller themself.
+      allow update: if signedIn()
+        && resource.data.used == false
+        && resource.data.expiresAt > request.time
+        && resource.data.sellerUid != request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['used', 'usedBy', 'usedAt'])
+        && request.resource.data.used == true
+        && request.resource.data.usedBy == request.auth.uid;
+
+      allow delete: if signedIn() && resource.data.sellerUid == request.auth.uid;
+    }
+
     match /{document=**} {
       allow read, write: if false;
     }

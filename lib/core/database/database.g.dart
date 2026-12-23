@@ -737,6 +737,15 @@ class $CounterpartiesTable extends Counterparties with TableInfo<$Counterparties
     type: DriftSqlType.dateTime,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _linkIdMeta = const VerificationMeta('linkId');
+  @override
+  late final GeneratedColumn<String> linkId = GeneratedColumn<String>(
+    'link_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -751,6 +760,7 @@ class $CounterpartiesTable extends Counterparties with TableInfo<$Counterparties
     startDate,
     archivedFrom,
     createdAt,
+    linkId,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -809,6 +819,9 @@ class $CounterpartiesTable extends Counterparties with TableInfo<$Counterparties
     } else if (isInserting) {
       context.missing(_createdAtMeta);
     }
+    if (data.containsKey('link_id')) {
+      context.handle(_linkIdMeta, linkId.isAcceptableOrUnknown(data['link_id']!, _linkIdMeta));
+    }
     return context;
   }
 
@@ -834,6 +847,7 @@ class $CounterpartiesTable extends Counterparties with TableInfo<$Counterparties
       startDate: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}start_date'])!,
       archivedFrom: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}archived_from']),
       createdAt: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}created_at'])!,
+      linkId: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}link_id']),
     );
   }
 
@@ -856,6 +870,11 @@ class Counterparty extends DataClass implements Insertable<Counterparty> {
   final String startDate;
   final String? archivedFrom;
   final DateTime createdAt;
+
+  /// Cloud link with the other side (schema v3). On a seller's customer it
+  /// names the link they created; on a buyer's milkman it marks a read-only
+  /// mirror of the seller's records.
+  final String? linkId;
   const Counterparty({
     required this.id,
     required this.workspaceId,
@@ -869,6 +888,7 @@ class Counterparty extends DataClass implements Insertable<Counterparty> {
     required this.startDate,
     this.archivedFrom,
     required this.createdAt,
+    this.linkId,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -895,6 +915,9 @@ class Counterparty extends DataClass implements Insertable<Counterparty> {
       map['archived_from'] = Variable<String>(archivedFrom);
     }
     map['created_at'] = Variable<DateTime>(createdAt);
+    if (!nullToAbsent || linkId != null) {
+      map['link_id'] = Variable<String>(linkId);
+    }
     return map;
   }
 
@@ -912,6 +935,7 @@ class Counterparty extends DataClass implements Insertable<Counterparty> {
       startDate: Value(startDate),
       archivedFrom: archivedFrom == null && nullToAbsent ? const Value.absent() : Value(archivedFrom),
       createdAt: Value(createdAt),
+      linkId: linkId == null && nullToAbsent ? const Value.absent() : Value(linkId),
     );
   }
 
@@ -930,6 +954,7 @@ class Counterparty extends DataClass implements Insertable<Counterparty> {
       startDate: serializer.fromJson<String>(json['startDate']),
       archivedFrom: serializer.fromJson<String?>(json['archivedFrom']),
       createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      linkId: serializer.fromJson<String?>(json['linkId']),
     );
   }
   @override
@@ -948,6 +973,7 @@ class Counterparty extends DataClass implements Insertable<Counterparty> {
       'startDate': serializer.toJson<String>(startDate),
       'archivedFrom': serializer.toJson<String?>(archivedFrom),
       'createdAt': serializer.toJson<DateTime>(createdAt),
+      'linkId': serializer.toJson<String?>(linkId),
     };
   }
 
@@ -964,6 +990,7 @@ class Counterparty extends DataClass implements Insertable<Counterparty> {
     String? startDate,
     Value<String?> archivedFrom = const Value.absent(),
     DateTime? createdAt,
+    Value<String?> linkId = const Value.absent(),
   }) => Counterparty(
     id: id ?? this.id,
     workspaceId: workspaceId ?? this.workspaceId,
@@ -977,6 +1004,7 @@ class Counterparty extends DataClass implements Insertable<Counterparty> {
     startDate: startDate ?? this.startDate,
     archivedFrom: archivedFrom.present ? archivedFrom.value : this.archivedFrom,
     createdAt: createdAt ?? this.createdAt,
+    linkId: linkId.present ? linkId.value : this.linkId,
   );
   Counterparty copyWithCompanion(CounterpartiesCompanion data) {
     return Counterparty(
@@ -992,6 +1020,7 @@ class Counterparty extends DataClass implements Insertable<Counterparty> {
       startDate: data.startDate.present ? data.startDate.value : this.startDate,
       archivedFrom: data.archivedFrom.present ? data.archivedFrom.value : this.archivedFrom,
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      linkId: data.linkId.present ? data.linkId.value : this.linkId,
     );
   }
 
@@ -1009,7 +1038,8 @@ class Counterparty extends DataClass implements Insertable<Counterparty> {
           ..write('localCode: $localCode, ')
           ..write('startDate: $startDate, ')
           ..write('archivedFrom: $archivedFrom, ')
-          ..write('createdAt: $createdAt')
+          ..write('createdAt: $createdAt, ')
+          ..write('linkId: $linkId')
           ..write(')'))
         .toString();
   }
@@ -1028,6 +1058,7 @@ class Counterparty extends DataClass implements Insertable<Counterparty> {
     startDate,
     archivedFrom,
     createdAt,
+    linkId,
   );
   @override
   bool operator ==(Object other) =>
@@ -1044,7 +1075,8 @@ class Counterparty extends DataClass implements Insertable<Counterparty> {
           other.localCode == this.localCode &&
           other.startDate == this.startDate &&
           other.archivedFrom == this.archivedFrom &&
-          other.createdAt == this.createdAt);
+          other.createdAt == this.createdAt &&
+          other.linkId == this.linkId);
 }
 
 class CounterpartiesCompanion extends UpdateCompanion<Counterparty> {
@@ -1060,6 +1092,7 @@ class CounterpartiesCompanion extends UpdateCompanion<Counterparty> {
   final Value<String> startDate;
   final Value<String?> archivedFrom;
   final Value<DateTime> createdAt;
+  final Value<String?> linkId;
   final Value<int> rowid;
   const CounterpartiesCompanion({
     this.id = const Value.absent(),
@@ -1074,6 +1107,7 @@ class CounterpartiesCompanion extends UpdateCompanion<Counterparty> {
     this.startDate = const Value.absent(),
     this.archivedFrom = const Value.absent(),
     this.createdAt = const Value.absent(),
+    this.linkId = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   CounterpartiesCompanion.insert({
@@ -1089,6 +1123,7 @@ class CounterpartiesCompanion extends UpdateCompanion<Counterparty> {
     required String startDate,
     this.archivedFrom = const Value.absent(),
     required DateTime createdAt,
+    this.linkId = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        workspaceId = Value(workspaceId),
@@ -1109,6 +1144,7 @@ class CounterpartiesCompanion extends UpdateCompanion<Counterparty> {
     Expression<String>? startDate,
     Expression<String>? archivedFrom,
     Expression<DateTime>? createdAt,
+    Expression<String>? linkId,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -1124,6 +1160,7 @@ class CounterpartiesCompanion extends UpdateCompanion<Counterparty> {
       if (startDate != null) 'start_date': startDate,
       if (archivedFrom != null) 'archived_from': archivedFrom,
       if (createdAt != null) 'created_at': createdAt,
+      if (linkId != null) 'link_id': linkId,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -1141,6 +1178,7 @@ class CounterpartiesCompanion extends UpdateCompanion<Counterparty> {
     Value<String>? startDate,
     Value<String?>? archivedFrom,
     Value<DateTime>? createdAt,
+    Value<String?>? linkId,
     Value<int>? rowid,
   }) {
     return CounterpartiesCompanion(
@@ -1156,6 +1194,7 @@ class CounterpartiesCompanion extends UpdateCompanion<Counterparty> {
       startDate: startDate ?? this.startDate,
       archivedFrom: archivedFrom ?? this.archivedFrom,
       createdAt: createdAt ?? this.createdAt,
+      linkId: linkId ?? this.linkId,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -1199,6 +1238,9 @@ class CounterpartiesCompanion extends UpdateCompanion<Counterparty> {
     if (createdAt.present) {
       map['created_at'] = Variable<DateTime>(createdAt.value);
     }
+    if (linkId.present) {
+      map['link_id'] = Variable<String>(linkId.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -1220,6 +1262,7 @@ class CounterpartiesCompanion extends UpdateCompanion<Counterparty> {
           ..write('startDate: $startDate, ')
           ..write('archivedFrom: $archivedFrom, ')
           ..write('createdAt: $createdAt, ')
+          ..write('linkId: $linkId, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -5403,6 +5446,221 @@ class AppSettingsCompanion extends UpdateCompanion<AppSetting> {
   }
 }
 
+class $SyncHashesTable extends SyncHashes with TableInfo<$SyncHashesTable, SyncHashe> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $SyncHashesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _linkIdMeta = const VerificationMeta('linkId');
+  @override
+  late final GeneratedColumn<String> linkId = GeneratedColumn<String>(
+    'link_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _docIdMeta = const VerificationMeta('docId');
+  @override
+  late final GeneratedColumn<String> docId = GeneratedColumn<String>(
+    'doc_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _hashMeta = const VerificationMeta('hash');
+  @override
+  late final GeneratedColumn<String> hash = GeneratedColumn<String>(
+    'hash',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [linkId, docId, hash];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'sync_hashes';
+  @override
+  VerificationContext validateIntegrity(Insertable<SyncHashe> instance, {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('link_id')) {
+      context.handle(_linkIdMeta, linkId.isAcceptableOrUnknown(data['link_id']!, _linkIdMeta));
+    } else if (isInserting) {
+      context.missing(_linkIdMeta);
+    }
+    if (data.containsKey('doc_id')) {
+      context.handle(_docIdMeta, docId.isAcceptableOrUnknown(data['doc_id']!, _docIdMeta));
+    } else if (isInserting) {
+      context.missing(_docIdMeta);
+    }
+    if (data.containsKey('hash')) {
+      context.handle(_hashMeta, hash.isAcceptableOrUnknown(data['hash']!, _hashMeta));
+    } else if (isInserting) {
+      context.missing(_hashMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {linkId, docId};
+  @override
+  SyncHashe map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return SyncHashe(
+      linkId: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}link_id'])!,
+      docId: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}doc_id'])!,
+      hash: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}hash'])!,
+    );
+  }
+
+  @override
+  $SyncHashesTable createAlias(String alias) {
+    return $SyncHashesTable(attachedDatabase, alias);
+  }
+}
+
+class SyncHashe extends DataClass implements Insertable<SyncHashe> {
+  final String linkId;
+  final String docId;
+  final String hash;
+  const SyncHashe({required this.linkId, required this.docId, required this.hash});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['link_id'] = Variable<String>(linkId);
+    map['doc_id'] = Variable<String>(docId);
+    map['hash'] = Variable<String>(hash);
+    return map;
+  }
+
+  SyncHashesCompanion toCompanion(bool nullToAbsent) {
+    return SyncHashesCompanion(linkId: Value(linkId), docId: Value(docId), hash: Value(hash));
+  }
+
+  factory SyncHashe.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return SyncHashe(
+      linkId: serializer.fromJson<String>(json['linkId']),
+      docId: serializer.fromJson<String>(json['docId']),
+      hash: serializer.fromJson<String>(json['hash']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'linkId': serializer.toJson<String>(linkId),
+      'docId': serializer.toJson<String>(docId),
+      'hash': serializer.toJson<String>(hash),
+    };
+  }
+
+  SyncHashe copyWith({String? linkId, String? docId, String? hash}) =>
+      SyncHashe(linkId: linkId ?? this.linkId, docId: docId ?? this.docId, hash: hash ?? this.hash);
+  SyncHashe copyWithCompanion(SyncHashesCompanion data) {
+    return SyncHashe(
+      linkId: data.linkId.present ? data.linkId.value : this.linkId,
+      docId: data.docId.present ? data.docId.value : this.docId,
+      hash: data.hash.present ? data.hash.value : this.hash,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SyncHashe(')
+          ..write('linkId: $linkId, ')
+          ..write('docId: $docId, ')
+          ..write('hash: $hash')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(linkId, docId, hash);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is SyncHashe && other.linkId == this.linkId && other.docId == this.docId && other.hash == this.hash);
+}
+
+class SyncHashesCompanion extends UpdateCompanion<SyncHashe> {
+  final Value<String> linkId;
+  final Value<String> docId;
+  final Value<String> hash;
+  final Value<int> rowid;
+  const SyncHashesCompanion({
+    this.linkId = const Value.absent(),
+    this.docId = const Value.absent(),
+    this.hash = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  SyncHashesCompanion.insert({
+    required String linkId,
+    required String docId,
+    required String hash,
+    this.rowid = const Value.absent(),
+  }) : linkId = Value(linkId),
+       docId = Value(docId),
+       hash = Value(hash);
+  static Insertable<SyncHashe> custom({
+    Expression<String>? linkId,
+    Expression<String>? docId,
+    Expression<String>? hash,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (linkId != null) 'link_id': linkId,
+      if (docId != null) 'doc_id': docId,
+      if (hash != null) 'hash': hash,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  SyncHashesCompanion copyWith({Value<String>? linkId, Value<String>? docId, Value<String>? hash, Value<int>? rowid}) {
+    return SyncHashesCompanion(
+      linkId: linkId ?? this.linkId,
+      docId: docId ?? this.docId,
+      hash: hash ?? this.hash,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (linkId.present) {
+      map['link_id'] = Variable<String>(linkId.value);
+    }
+    if (docId.present) {
+      map['doc_id'] = Variable<String>(docId.value);
+    }
+    if (hash.present) {
+      map['hash'] = Variable<String>(hash.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SyncHashesCompanion(')
+          ..write('linkId: $linkId, ')
+          ..write('docId: $docId, ')
+          ..write('hash: $hash, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -5419,6 +5677,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $AdjustmentsTable adjustments = $AdjustmentsTable(this);
   late final $ChangeEventsTable changeEvents = $ChangeEventsTable(this);
   late final $AppSettingsTable appSettings = $AppSettingsTable(this);
+  late final $SyncHashesTable syncHashes = $SyncHashesTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables => allSchemaEntities.whereType<TableInfo<Table, Object?>>();
   @override
@@ -5436,6 +5695,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     adjustments,
     changeEvents,
     appSettings,
+    syncHashes,
   ];
 }
 
@@ -6065,6 +6325,7 @@ typedef $$CounterpartiesTableCreateCompanionBuilder =
       required String startDate,
       Value<String?> archivedFrom,
       required DateTime createdAt,
+      Value<String?> linkId,
       Value<int> rowid,
     });
 typedef $$CounterpartiesTableUpdateCompanionBuilder =
@@ -6081,6 +6342,7 @@ typedef $$CounterpartiesTableUpdateCompanionBuilder =
       Value<String> startDate,
       Value<String?> archivedFrom,
       Value<DateTime> createdAt,
+      Value<String?> linkId,
       Value<int> rowid,
     });
 
@@ -6184,6 +6446,9 @@ class $$CounterpartiesTableFilterComposer extends Composer<_$AppDatabase, $Count
 
   ColumnFilters<DateTime> get createdAt =>
       $composableBuilder(column: $table.createdAt, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get linkId =>
+      $composableBuilder(column: $table.linkId, builder: (column) => ColumnFilters(column));
 
   $$WorkspacesTableFilterComposer get workspaceId {
     final $$WorkspacesTableFilterComposer composer = $composerBuilder(
@@ -6313,6 +6578,9 @@ class $$CounterpartiesTableOrderingComposer extends Composer<_$AppDatabase, $Cou
   ColumnOrderings<DateTime> get createdAt =>
       $composableBuilder(column: $table.createdAt, builder: (column) => ColumnOrderings(column));
 
+  ColumnOrderings<String> get linkId =>
+      $composableBuilder(column: $table.linkId, builder: (column) => ColumnOrderings(column));
+
   $$WorkspacesTableOrderingComposer get workspaceId {
     final $$WorkspacesTableOrderingComposer composer = $composerBuilder(
       composer: this,
@@ -6378,6 +6646,8 @@ class $$CounterpartiesTableAnnotationComposer extends Composer<_$AppDatabase, $C
       $composableBuilder(column: $table.archivedFrom, builder: (column) => column);
 
   GeneratedColumn<DateTime> get createdAt => $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<String> get linkId => $composableBuilder(column: $table.linkId, builder: (column) => column);
 
   $$WorkspacesTableAnnotationComposer get workspaceId {
     final $$WorkspacesTableAnnotationComposer composer = $composerBuilder(
@@ -6513,6 +6783,7 @@ class $$CounterpartiesTableTableManager
                 Value<String> startDate = const Value.absent(),
                 Value<String?> archivedFrom = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
+                Value<String?> linkId = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => CounterpartiesCompanion(
                 id: id,
@@ -6527,6 +6798,7 @@ class $$CounterpartiesTableTableManager
                 startDate: startDate,
                 archivedFrom: archivedFrom,
                 createdAt: createdAt,
+                linkId: linkId,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -6543,6 +6815,7 @@ class $$CounterpartiesTableTableManager
                 required String startDate,
                 Value<String?> archivedFrom = const Value.absent(),
                 required DateTime createdAt,
+                Value<String?> linkId = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => CounterpartiesCompanion.insert(
                 id: id,
@@ -6557,6 +6830,7 @@ class $$CounterpartiesTableTableManager
                 startDate: startDate,
                 archivedFrom: archivedFrom,
                 createdAt: createdAt,
+                linkId: linkId,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) =>
@@ -9744,6 +10018,123 @@ typedef $$AppSettingsTableProcessedTableManager =
       AppSetting,
       PrefetchHooks Function()
     >;
+typedef $$SyncHashesTableCreateCompanionBuilder =
+    SyncHashesCompanion Function({
+      required String linkId,
+      required String docId,
+      required String hash,
+      Value<int> rowid,
+    });
+typedef $$SyncHashesTableUpdateCompanionBuilder =
+    SyncHashesCompanion Function({Value<String> linkId, Value<String> docId, Value<String> hash, Value<int> rowid});
+
+class $$SyncHashesTableFilterComposer extends Composer<_$AppDatabase, $SyncHashesTable> {
+  $$SyncHashesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get linkId =>
+      $composableBuilder(column: $table.linkId, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get docId =>
+      $composableBuilder(column: $table.docId, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get hash => $composableBuilder(column: $table.hash, builder: (column) => ColumnFilters(column));
+}
+
+class $$SyncHashesTableOrderingComposer extends Composer<_$AppDatabase, $SyncHashesTable> {
+  $$SyncHashesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get linkId =>
+      $composableBuilder(column: $table.linkId, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get docId =>
+      $composableBuilder(column: $table.docId, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get hash =>
+      $composableBuilder(column: $table.hash, builder: (column) => ColumnOrderings(column));
+}
+
+class $$SyncHashesTableAnnotationComposer extends Composer<_$AppDatabase, $SyncHashesTable> {
+  $$SyncHashesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get linkId => $composableBuilder(column: $table.linkId, builder: (column) => column);
+
+  GeneratedColumn<String> get docId => $composableBuilder(column: $table.docId, builder: (column) => column);
+
+  GeneratedColumn<String> get hash => $composableBuilder(column: $table.hash, builder: (column) => column);
+}
+
+class $$SyncHashesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $SyncHashesTable,
+          SyncHashe,
+          $$SyncHashesTableFilterComposer,
+          $$SyncHashesTableOrderingComposer,
+          $$SyncHashesTableAnnotationComposer,
+          $$SyncHashesTableCreateCompanionBuilder,
+          $$SyncHashesTableUpdateCompanionBuilder,
+          (SyncHashe, BaseReferences<_$AppDatabase, $SyncHashesTable, SyncHashe>),
+          SyncHashe,
+          PrefetchHooks Function()
+        > {
+  $$SyncHashesTableTableManager(_$AppDatabase db, $SyncHashesTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () => $$SyncHashesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => $$SyncHashesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () => $$SyncHashesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> linkId = const Value.absent(),
+                Value<String> docId = const Value.absent(),
+                Value<String> hash = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => SyncHashesCompanion(linkId: linkId, docId: docId, hash: hash, rowid: rowid),
+          createCompanionCallback:
+              ({
+                required String linkId,
+                required String docId,
+                required String hash,
+                Value<int> rowid = const Value.absent(),
+              }) => SyncHashesCompanion.insert(linkId: linkId, docId: docId, hash: hash, rowid: rowid),
+          withReferenceMapper: (p0) => p0.map((e) => (e.readTable(table), BaseReferences(db, table, e))).toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$SyncHashesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $SyncHashesTable,
+      SyncHashe,
+      $$SyncHashesTableFilterComposer,
+      $$SyncHashesTableOrderingComposer,
+      $$SyncHashesTableAnnotationComposer,
+      $$SyncHashesTableCreateCompanionBuilder,
+      $$SyncHashesTableUpdateCompanionBuilder,
+      (SyncHashe, BaseReferences<_$AppDatabase, $SyncHashesTable, SyncHashe>),
+      SyncHashe,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -9764,4 +10155,5 @@ class $AppDatabaseManager {
   $$AdjustmentsTableTableManager get adjustments => $$AdjustmentsTableTableManager(_db, _db.adjustments);
   $$ChangeEventsTableTableManager get changeEvents => $$ChangeEventsTableTableManager(_db, _db.changeEvents);
   $$AppSettingsTableTableManager get appSettings => $$AppSettingsTableTableManager(_db, _db.appSettings);
+  $$SyncHashesTableTableManager get syncHashes => $$SyncHashesTableTableManager(_db, _db.syncHashes);
 }

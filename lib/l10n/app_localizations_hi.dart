@@ -1144,4 +1144,102 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get cloudUnavailable =>
       'क्लाउड सिंक अभी उपलब्ध नहीं है। डायरी इस फ़ोन पर सामान्य रूप से चलती है।';
+
+  @override
+  String get errLinkedReadOnly =>
+      'यह आपका दूधवाला दर्ज करता है। बदलने के लिए उनसे कहें।';
+
+  @override
+  String get inviteCustomer => 'दूधकार्ड पर आमंत्रित करें';
+
+  @override
+  String get inviteCustomerHelp =>
+      'इस ग्राहक को कोड भेजें। जुड़ने के बाद उन्हें आपकी हर डिलीवरी और भुगतान तुरंत दिखेगा।';
+
+  @override
+  String get linkWaiting => 'आमंत्रण भेजा — जुड़ने का इंतज़ार';
+
+  @override
+  String get linkJoined => 'जुड़ा हुआ';
+
+  @override
+  String get linkJoinedHelp =>
+      'यह ग्राहक आपकी एंट्री अपने दूधकार्ड में तुरंत देखता है।';
+
+  @override
+  String get newInviteCode => 'नया आमंत्रण कोड';
+
+  @override
+  String get needCloudSyncHelp =>
+      'जोड़ने के लिए पहले इस फ़ोन पर क्लाउड सिंक चालू करें।';
+
+  @override
+  String inviteCodeTitle(String name) {
+    return '$name के लिए आमंत्रण कोड';
+  }
+
+  @override
+  String get inviteCodeHelp =>
+      'एक बार चलता है, 7 दिन मान्य। ग्राहक दूधकार्ड खोलें → मैं दूध लेता हूँ → कोड से जुड़ें।';
+
+  @override
+  String inviteShareText(String seller, String code) {
+    return 'दूधकार्ड पर मेरी दूध डायरी से जुड़ें ($seller)।\nकोड: $code\nदूधकार्ड खोलें → मैं दूध लेता हूँ → कोड से जुड़ें। 7 दिन मान्य।';
+  }
+
+  @override
+  String get sendCode => 'कोड भेजें';
+
+  @override
+  String get joinWithCode => 'कोड से जुड़ें';
+
+  @override
+  String get joinTitle => 'दूधवाले से जुड़ें';
+
+  @override
+  String get joinHelp => 'दूधवाले का भेजा 8 अक्षर का कोड डालें।';
+
+  @override
+  String get checkCode => 'कोड जाँचें';
+
+  @override
+  String get joinPreview => 'आपकी दूध डायरी आपके साथ साझा करना चाहते हैं।';
+
+  @override
+  String get joinPreviewHelp =>
+      'वे जो भी डिलीवरी और भुगतान दर्ज करेंगे, आपको तुरंत दिखेगा। एंट्री सिर्फ़ वही बदल सकते हैं।';
+
+  @override
+  String get acceptJoin => 'जुड़ें';
+
+  @override
+  String joinedDone(String name) {
+    return '$name से जुड़ गए';
+  }
+
+  @override
+  String get errInviteNotFound => 'इस कोड का आमंत्रण नहीं मिला। कोड जाँचें।';
+
+  @override
+  String get errInviteUsed =>
+      'यह कोड पहले ही इस्तेमाल हो चुका है। दूधवाले से नया कोड लें।';
+
+  @override
+  String get errInviteExpired =>
+      'इस कोड की अवधि खत्म हो गई। दूधवाले से नया कोड लें।';
+
+  @override
+  String get errInviteOwn =>
+      'यह आपका अपना आमंत्रण है। ग्राहक के फ़ोन पर डालें।';
+
+  @override
+  String get linkedBadge => 'जुड़ा';
+
+  @override
+  String mirrorBanner(String name) {
+    return 'एंट्री $name के दूधकार्ड से आती हैं और तुरंत अपडेट होती हैं। इन्हें सिर्फ़ वही बदल सकते हैं।';
+  }
+
+  @override
+  String get mirrorPending => 'दूधवाले ने अभी एंट्री नहीं की';
 }

@@ -79,9 +79,10 @@ class SlotRow extends ConsumerWidget {
 
     final changed = e != null && s.expectedMl != null && e.quantityMl != s.expectedMl && s.state == SlotState.delivered;
 
+    final readOnly = s.cp.isMirror;
     return InkWell(
       borderRadius: BorderRadius.circular(16),
-      onTap: future ? null : () => showDeliverySheet(context, slot: s, date: s.date),
+      onTap: future || readOnly ? null : () => showDeliverySheet(context, slot: s, date: s.date),
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 10),
         child: Column(
@@ -114,7 +115,15 @@ class SlotRow extends ConsumerWidget {
                 if (e != null) StatusPill.slot(context, s.state),
               ],
             ),
-            if (e == null && !future && s.expectedMl != null) ...[
+            if (e == null && !future && readOnly)
+              Padding(
+                padding: const EdgeInsets.only(top: 6, left: 56),
+                child: Text(
+                  l.mirrorPending,
+                  style: t.textTheme.bodyMedium?.copyWith(color: t.colorScheme.onSurfaceVariant),
+                ),
+              ),
+            if (e == null && !future && !readOnly && s.expectedMl != null) ...[
               const SizedBox(height: 12),
               // Household view: one big primary action, two clearly labelled
               // secondary actions (no icon-only buttons for older users).

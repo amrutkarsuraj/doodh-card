@@ -2145,6 +2145,168 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Cloud sync is not available right now. Your diary works normally on this phone.'**
   String get cloudUnavailable;
+
+  /// No description provided for @errLinkedReadOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Your milkman records this. Ask them to change it.'**
+  String get errLinkedReadOnly;
+
+  /// No description provided for @inviteCustomer.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite to DudhCard'**
+  String get inviteCustomer;
+
+  /// No description provided for @inviteCustomerHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Send this customer a code. Once they join, they see every delivery and payment you record, live.'**
+  String get inviteCustomerHelp;
+
+  /// No description provided for @linkWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite sent — waiting to join'**
+  String get linkWaiting;
+
+  /// No description provided for @linkJoined.
+  ///
+  /// In en, this message translates to:
+  /// **'Linked'**
+  String get linkJoined;
+
+  /// No description provided for @linkJoinedHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'This customer sees your entries live in their DudhCard.'**
+  String get linkJoinedHelp;
+
+  /// No description provided for @newInviteCode.
+  ///
+  /// In en, this message translates to:
+  /// **'New invite code'**
+  String get newInviteCode;
+
+  /// No description provided for @needCloudSyncHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'To link, first turn on cloud sync on this phone.'**
+  String get needCloudSyncHelp;
+
+  /// No description provided for @inviteCodeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite code for {name}'**
+  String inviteCodeTitle(String name);
+
+  /// No description provided for @inviteCodeHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Works once and is valid for 7 days. The customer opens DudhCard → I buy milk → Join with code.'**
+  String get inviteCodeHelp;
+
+  /// No description provided for @inviteShareText.
+  ///
+  /// In en, this message translates to:
+  /// **'Join my milk diary on DudhCard ({seller}).\nCode: {code}\nOpen DudhCard → I buy milk → Join with code. Valid for 7 days.'**
+  String inviteShareText(String seller, String code);
+
+  /// No description provided for @sendCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Send code'**
+  String get sendCode;
+
+  /// No description provided for @joinWithCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Join with code'**
+  String get joinWithCode;
+
+  /// No description provided for @joinTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Join your milkman'**
+  String get joinTitle;
+
+  /// No description provided for @joinHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the 8-character code your milkman sent you.'**
+  String get joinHelp;
+
+  /// No description provided for @checkCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Check code'**
+  String get checkCode;
+
+  /// No description provided for @joinPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'wants to share your milk diary with you.'**
+  String get joinPreview;
+
+  /// No description provided for @joinPreviewHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'You will see every delivery and payment they record, live. Only they can change entries.'**
+  String get joinPreviewHelp;
+
+  /// No description provided for @acceptJoin.
+  ///
+  /// In en, this message translates to:
+  /// **'Join'**
+  String get acceptJoin;
+
+  /// No description provided for @joinedDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Linked with {name}'**
+  String joinedDone(String name);
+
+  /// No description provided for @errInviteNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No invite found for this code. Please check it.'**
+  String get errInviteNotFound;
+
+  /// No description provided for @errInviteUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'This code was already used. Ask your milkman for a new one.'**
+  String get errInviteUsed;
+
+  /// No description provided for @errInviteExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'This code has expired. Ask your milkman for a new one.'**
+  String get errInviteExpired;
+
+  /// No description provided for @errInviteOwn.
+  ///
+  /// In en, this message translates to:
+  /// **'This is your own invite. Enter it on your customer\'s phone.'**
+  String get errInviteOwn;
+
+  /// No description provided for @linkedBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Linked'**
+  String get linkedBadge;
+
+  /// No description provided for @mirrorBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Entries come from {name}\'s DudhCard and update live. Only they can change them.'**
+  String mirrorBanner(String name);
+
+  /// No description provided for @mirrorPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Not recorded by your milkman yet'**
+  String get mirrorPending;
 }
 
 class _AppLocalizationsDelegate

@@ -641,5 +641,63 @@
   "accountRestored": "Account restored",
   "accountCreated": "Cloud sync is on",
   "comingNextNote": "Coming next: your diary will be saved to the cloud automatically, and you can link with your milkman or customers using an invite code.",
-  "cloudUnavailable": "Cloud sync is not available right now. Your diary works normally on this phone."
+  "cloudUnavailable": "Cloud sync is not available right now. Your diary works normally on this phone.",
+  "errLinkedReadOnly": "Your milkman records this. Ask them to change it.",
+  "inviteCustomer": "Invite to DudhCard",
+  "inviteCustomerHelp": "Send this customer a code. Once they join, they see every delivery and payment you record, live.",
+  "linkWaiting": "Invite sent — waiting to join",
+  "linkJoined": "Linked",
+  "linkJoinedHelp": "This customer sees your entries live in their DudhCard.",
+  "newInviteCode": "New invite code",
+  "needCloudSyncHelp": "To link, first turn on cloud sync on this phone.",
+  "inviteCodeTitle": "Invite code for {name}",
+  "@inviteCodeTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "inviteCodeHelp": "Works once and is valid for 7 days. The customer opens DudhCard → I buy milk → Join with code.",
+  "inviteShareText": "Join my milk diary on DudhCard ({seller}).\nCode: {code}\nOpen DudhCard → I buy milk → Join with code. Valid for 7 days.",
+  "@inviteShareText": {
+    "placeholders": {
+      "seller": {
+        "type": "String"
+      },
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "sendCode": "Send code",
+  "joinWithCode": "Join with code",
+  "joinTitle": "Join your milkman",
+  "joinHelp": "Enter the 8-character code your milkman sent you.",
+  "checkCode": "Check code",
+  "joinPreview": "wants to share your milk diary with you.",
+  "joinPreviewHelp": "You will see every delivery and payment they record, live. Only they can change entries.",
+  "acceptJoin": "Join",
+  "joinedDone": "Linked with {name}",
+  "@joinedDone": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "errInviteNotFound": "No invite found for this code. Please check it.",
+  "errInviteUsed": "This code was already used. Ask your milkman for a new one.",
+  "errInviteExpired": "This code has expired. Ask your milkman for a new one.",
+  "errInviteOwn": "This is your own invite. Enter it on your customer's phone.",
+  "linkedBadge": "Linked",
+  "mirrorBanner": "Entries come from {name}'s DudhCard and update live. Only they can change them.",
+  "@mirrorBanner": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "mirrorPending": "Not recorded by your milkman yet"
 }

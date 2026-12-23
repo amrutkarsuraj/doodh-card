@@ -8,7 +8,9 @@ import '../../core/money.dart';
 import '../../data/models.dart';
 import '../../state/providers.dart';
 import '../../widgets/common.dart';
+import '../../sync/sync_providers.dart';
 import '../counterparty/counterparty_form.dart';
+import '../link/link_screens.dart';
 import 'delivery_sheet.dart';
 import 'slot_widgets.dart';
 
@@ -21,7 +23,17 @@ class CustomerTodayScreen extends ConsumerWidget {
     final l = context.l;
     final date = ref.watch(selectedDateProvider);
     return Scaffold(
-      appBar: AppBar(title: Text(l.appTitle)),
+      appBar: AppBar(
+        title: Text(l.appTitle),
+        actions: [
+          if (cloudAvailable)
+            IconButton(
+              tooltip: l.joinWithCode,
+              onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const JoinWithCodeScreen())),
+              icon: const Icon(Icons.add_link),
+            ),
+        ],
+      ),
       body: AsyncView(
         value: ref.watch(workspaceDataProvider),
         builder: (wd) {
@@ -33,6 +45,9 @@ class CustomerTodayScreen extends ConsumerWidget {
               message: l.emptyCustomerMessage,
               actionLabel: l.addSupplier,
               onAction: () => openCounterpartyForm(context),
+              secondaryLabel: cloudAvailable ? l.joinWithCode : null,
+              secondaryIcon: Icons.add_link,
+              onSecondary: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const JoinWithCodeScreen())),
             );
           }
           return ListView(

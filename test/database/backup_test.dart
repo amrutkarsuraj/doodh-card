@@ -64,6 +64,7 @@ Future<Map<String, int>> closings(LedgerRepository repo, Role role) async {
 
 void main() {
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
+  final schema = AppDatabase(NativeDatabase.memory()).schemaVersion;
 
   test('T31: export → restore into a clean install gives an identical ledger', () async {
     final (src, srcRepo) = await seeded();
@@ -100,7 +101,7 @@ void main() {
     });
     Future<String> code(String text) async {
       try {
-        await BackupService.inspect(utf8.encode(text), currentSchema: 2);
+        await BackupService.inspect(utf8.encode(text), currentSchema: schema);
         return 'ok';
       } on BackupError catch (e) {
         return e.code;
@@ -130,7 +131,7 @@ void main() {
     });
     test('too large', () async {
       expect(
-        () => BackupService.inspect(List.filled(maxBackupBytes + 1, 32), currentSchema: 2),
+        () => BackupService.inspect(List.filled(maxBackupBytes + 1, 32), currentSchema: schema),
         throwsA(isA<BackupError>().having((e) => e.code, 'code', 'tooLarge')),
       );
     });
@@ -140,7 +141,7 @@ void main() {
     final (src, _) = await seeded();
     final export = await BackupService(src).export();
     final d = jsonDecode(export.json) as Map<String, dynamic>;
-    final preview = validateBackup(utf8.encode(export.json), currentSchema: 2);
+    final preview = validateBackup(utf8.encode(export.json), currentSchema: schema);
     // Break it after validation: a delivery pointing at a missing item fails
     // the foreign key inside the transaction.
     final bad = Map<String, List<Map<String, dynamic>>>.from(preview.payload);
@@ -149,7 +150,7 @@ void main() {
     ];
     final broken = BackupPreview(
       createdAt: preview.createdAt,
-      schemaVersion: 2,
+      schemaVersion: schema,
       counts: preview.counts,
       workspaces: preview.workspaces,
       firstDate: null,
@@ -174,6 +175,9 @@ void main() {
     await repo.activateRole(Role.customer, displayName: 'home');
     await v1.close();
     raw.execute('ALTER TABLE app_settings DROP COLUMN last_backup_at');
+    // Also remove what schema v3 added, so this really is a v1 file.
+    raw.execute('ALTER TABLE counterparties DROP COLUMN link_id');
+    raw.execute('DROP TABLE sync_hashes');
     raw.execute('PRAGMA user_version = 1');
 
     final v2 = AppDatabase(NativeDatabase.opened(raw));

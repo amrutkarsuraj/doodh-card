@@ -99,6 +99,9 @@ void main() {
 
     await tester.tap(find.byIcon(Icons.checklist_outlined));
     await settle(tester);
+    // After 2 pm Today opens on the evening shift; these customers get morning milk.
+    await tester.tap(find.text('Morning'));
+    await settle(tester);
     expect(find.text('0'), findsWidgets); // 0 / 2 stops
     await tester.tap(find.text('Mark remaining 2 delivered'));
     await settle(tester);

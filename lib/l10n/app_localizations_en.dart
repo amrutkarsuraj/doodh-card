@@ -1179,4 +1179,103 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get cloudUnavailable =>
       'Cloud sync is not available right now. Your diary works normally on this phone.';
+
+  @override
+  String get errLinkedReadOnly =>
+      'Your milkman records this. Ask them to change it.';
+
+  @override
+  String get inviteCustomer => 'Invite to DudhCard';
+
+  @override
+  String get inviteCustomerHelp =>
+      'Send this customer a code. Once they join, they see every delivery and payment you record, live.';
+
+  @override
+  String get linkWaiting => 'Invite sent — waiting to join';
+
+  @override
+  String get linkJoined => 'Linked';
+
+  @override
+  String get linkJoinedHelp =>
+      'This customer sees your entries live in their DudhCard.';
+
+  @override
+  String get newInviteCode => 'New invite code';
+
+  @override
+  String get needCloudSyncHelp =>
+      'To link, first turn on cloud sync on this phone.';
+
+  @override
+  String inviteCodeTitle(String name) {
+    return 'Invite code for $name';
+  }
+
+  @override
+  String get inviteCodeHelp =>
+      'Works once and is valid for 7 days. The customer opens DudhCard → I buy milk → Join with code.';
+
+  @override
+  String inviteShareText(String seller, String code) {
+    return 'Join my milk diary on DudhCard ($seller).\nCode: $code\nOpen DudhCard → I buy milk → Join with code. Valid for 7 days.';
+  }
+
+  @override
+  String get sendCode => 'Send code';
+
+  @override
+  String get joinWithCode => 'Join with code';
+
+  @override
+  String get joinTitle => 'Join your milkman';
+
+  @override
+  String get joinHelp => 'Enter the 8-character code your milkman sent you.';
+
+  @override
+  String get checkCode => 'Check code';
+
+  @override
+  String get joinPreview => 'wants to share your milk diary with you.';
+
+  @override
+  String get joinPreviewHelp =>
+      'You will see every delivery and payment they record, live. Only they can change entries.';
+
+  @override
+  String get acceptJoin => 'Join';
+
+  @override
+  String joinedDone(String name) {
+    return 'Linked with $name';
+  }
+
+  @override
+  String get errInviteNotFound =>
+      'No invite found for this code. Please check it.';
+
+  @override
+  String get errInviteUsed =>
+      'This code was already used. Ask your milkman for a new one.';
+
+  @override
+  String get errInviteExpired =>
+      'This code has expired. Ask your milkman for a new one.';
+
+  @override
+  String get errInviteOwn =>
+      'This is your own invite. Enter it on your customer\'s phone.';
+
+  @override
+  String get linkedBadge => 'Linked';
+
+  @override
+  String mirrorBanner(String name) {
+    return 'Entries come from $name\'s DudhCard and update live. Only they can change them.';
+  }
+
+  @override
+  String get mirrorPending => 'Not recorded by your milkman yet';
 }

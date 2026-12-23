@@ -37,7 +37,20 @@ class EmptyState extends StatelessWidget {
   final String? message;
   final String? actionLabel;
   final VoidCallback? onAction;
-  const EmptyState({super.key, required this.icon, required this.title, this.message, this.actionLabel, this.onAction});
+  final String? secondaryLabel;
+  final IconData? secondaryIcon;
+  final VoidCallback? onSecondary;
+  const EmptyState({
+    super.key,
+    required this.icon,
+    required this.title,
+    this.message,
+    this.actionLabel,
+    this.onAction,
+    this.secondaryLabel,
+    this.secondaryIcon,
+    this.onSecondary,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -66,6 +79,14 @@ class EmptyState extends StatelessWidget {
             if (actionLabel != null) ...[
               const SizedBox(height: 24),
               FilledButton.icon(onPressed: onAction, icon: const Icon(Icons.add), label: Text(actionLabel!)),
+            ],
+            if (secondaryLabel != null) ...[
+              const SizedBox(height: 12),
+              OutlinedButton.icon(
+                onPressed: onSecondary,
+                icon: Icon(secondaryIcon ?? Icons.link),
+                label: Text(secondaryLabel!),
+              ),
             ],
           ],
         ),
@@ -358,6 +379,7 @@ Future<bool> runAction(BuildContext context, Future<void> Function() action, {St
       'rate' => l.errRate,
       'amount' => l.errAmount,
       'name' => l.errName,
+      'linked' => l.errLinkedReadOnly,
       _ => l.somethingWrong,
     };
     messenger.showSnackBar(SnackBar(content: Text(msg), backgroundColor: AppColors.due));

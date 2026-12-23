@@ -145,7 +145,12 @@ class AccountService {
   }
 
   static AccountError _map(FirebaseAuthException e) {
-    debugPrint('auth error: ${e.code}');
+    debugPrint('auth error: ${e.code} ${e.message}');
+    // Some server errors arrive as code 'unknown' with the reason in the text.
+    final msg = e.message ?? '';
+    if (msg.contains('CONFIGURATION_NOT_FOUND') || msg.contains('OPERATION_NOT_ALLOWED')) {
+      return AccountError(AccountErrorKind.notReady, msg);
+    }
     return switch (e.code) {
       'invalid-credential' ||
       'wrong-password' ||

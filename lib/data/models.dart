@@ -13,6 +13,11 @@ class ItemView {
   String get id => item.id;
 }
 
+/// Ids of rows copied from a linked seller start with this. Such rows are
+/// read-only on the buyer's phone: only the seller changes them.
+const mirrorPrefix = 'm.';
+bool isMirrorId(String id) => id.startsWith(mirrorPrefix);
+
 class CounterpartyView {
   final Counterparty cp;
   final List<ItemView> items;
@@ -21,6 +26,12 @@ class CounterpartyView {
 
   String get id => cp.id;
   String get name => cp.name;
+
+  /// A buyer's milkman whose records come from the seller's DudhCard.
+  bool get isMirror => isMirrorId(cp.id);
+
+  /// Linked either way (seller's customer who joined, or buyer's mirror).
+  bool get isLinked => cp.linkId != null;
   bool isArchivedOn(BizDate d) => cp.archivedFrom != null && cp.archivedFrom!.compareTo(d) <= 0;
   bool get isArchived => isArchivedOn(todayBiz());
 

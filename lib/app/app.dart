@@ -7,6 +7,7 @@ import '../features/onboarding/onboarding.dart';
 import '../features/shell/shells.dart';
 import '../l10n/app_localizations.dart';
 import '../state/providers.dart';
+import '../sync/sync_providers.dart';
 import 'theme.dart';
 
 class MilkDiaryApp extends ConsumerWidget {
@@ -16,6 +17,7 @@ class MilkDiaryApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final settings = ref.watch(settingsProvider).valueOrNull;
     final lang = settings?.language;
+    ref.watch(syncRunnerProvider); // link sync while signed in
     return MaterialApp(
       title: 'DudhCard',
       debugShowCheckedModeBanner: false,
